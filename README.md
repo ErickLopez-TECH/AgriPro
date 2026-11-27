@@ -1,3 +1,4 @@
+
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=150&section=header&text=Control%20Agr%C3%ADcola&fontSize=44&fontColor=ffffff&fontAlignY=38&desc=Gesti%C3%B3n%20de%20cultivos%2C%20aplicaciones%20y%20proyecci%C3%B3n%20de%20agroqu%C3%ADmicos&descSize=16&descAlignY=60&animation=fadeIn" width="100%"/>
@@ -49,11 +50,11 @@ El sistema centraliza el **registro, control y análisis** de lotes, cultivos y 
 
 ## Vista previa
 
-<!-- Reemplace la ruta por una captura real del sistema -->
 <div align="center">
-  <img src="Imagenes/preview.png" alt="Vista previa de Control Agrícola" width="780"/>
+  <img src="https://github.com/user-attachments/assets/c1c2357e-79b5-4735-97ab-e71454d1e1a0" alt="agriImg" style="max-width: 100%; height: auto;" />
+  <br /><br />
+  <img src="https://github.com/user-attachments/assets/1c7eec00-5ad3-4084-84de-3ac30584442e" alt="agri" style="max-width: 829px; width: 100%; height: auto;" />
 </div>
-
 ---
 
 ## Módulos del sistema
@@ -268,13 +269,20 @@ La información se almacena en archivos `.json`. Al iniciar, el sistema carga ca
 Control Agrícola es el resultado del trabajo coordinado de tres especialistas; cada uno lidera un frente crítico del producto.
 
 <div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3" width="100%" />
+</div>
 
-| Desarrollador | Rol | Responsabilidades clave | GitHub |
-| :-- | :-- | :-- | :--: |
-| **Erick Jasiel López Borge** | Arquitecto de software y líder técnico | Diseño de la arquitectura en capas, modelo de dominio, reglas de negocio, motor de calendarización y cálculo de consumo de agroquímicos | [![GitHub](https://img.shields.io/badge/-Perfil-181717?style=flat-square&logo=github)](https://github.com/ErickLopez-TECH) |
-| **Dylan Álvarez** | Líder de interfaz y experiencia de usuario | Diseño e implementación de las ventanas, tablas y formularios; navegación por rol y flujo de trabajo de cada módulo | [![GitHub](https://img.shields.io/badge/-Perfil-181717?style=flat-square&logo=github)](https://github.com/) |
-| **David Reyes** | Líder de calidad e integridad de datos | Estrategia de pruebas, validaciones, seguridad del acceso, persistencia JSON e integración de los módulos | [![GitHub](https://img.shields.io/badge/-Perfil-181717?style=flat-square&logo=github)](https://github.com/) |
+<div align="center">
+
+| Desarrollador | Rol | Responsabilidades clave | Repositorio |
+| :--- | :--- | :--- | :---: |
+| **Erick Jasiel López Borge** | Arquitecto de software y líder técnico | Dirección estratégica del proyecto, diseño integral de la arquitectura, modelado del dominio y definición de las reglas de negocio centrales | [![GitHub](https://img.shields.io/badge/GitHub-Perfil-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ErickLopez-TECH) |
+| **Dylan Álvarez** | Líder de interfaz y experiencia de usuario | Dirección visual, diseño de ventanas, tablas y formularios, fluidez de navegación entre módulos y apoyo en aseguramiento de calidad | [![GitHub](https://img.shields.io/badge/GitHub-Perfil-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/alvarezdylan544-design) |
+| **David Reyes** | Líder de calidad e integridad de datos | Aseguramiento de calidad, validaciones, control de acceso, manejo de datos e integración general | [![GitHub](https://img.shields.io/badge/GitHub-Perfil-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/david556rh) |
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=90&section=footer" width="100%"/>
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3" width="100%" />
+</div>
+
