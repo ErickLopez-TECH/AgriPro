@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "Nombre": "Paquete Tomate q",
+    "IdCultivo": 1,
+    "IdAplicacion": 1,
+    "DiasSiembra": 30,
+    "Estado": 1
+  },
+  {
+    "id": 3,
+    "Nombre": "vv",
+    "IdCultivo": 1,
+    "IdAplicacion": 2,
+    "DiasSiembra": 44,
+    "Estado": 1
+  }
+]

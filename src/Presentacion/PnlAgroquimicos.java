@@ -243,7 +243,7 @@ public class PnlAgroquimicos extends JPanel {
         lblDosis.setForeground(new java.awt.Color(70, 52, 35));
         lblDosis.setText("Dosis por hectárea:");
         pnlTarjeta.add(lblDosis, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 140, -1, -1));
-        pnlTarjeta.add(txtDosis, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 230, 30));
+        pnlTarjeta.add(txtDosis, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 380, 30));
 
         lblTipo.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblTipo.setForeground(new java.awt.Color(70, 52, 35));

@@ -29,6 +29,7 @@ public class ArchivosE {
     EstructuraUser almacen = new EstructuraUser();
     EstructuraCultivo almacenCulti = new EstructuraCultivo();
     EstructuraAgroquimico almacenAgro = new EstructuraAgroquimico();
+    EstructuraPaquete almacenPaque = new EstructuraPaquete();
 
     EstructuraAplicacion almacenApli = new EstructuraAplicacion();
     
@@ -653,4 +654,123 @@ public class ArchivosE {
         return texto.replace("\"", "'");
     }
     
+    
+        //-------Método para escribir los paquetes en formato JSON-------
+    public void escribePaquetes(){
+        try {
+            ArrayList<ObjPaquete> miLista = almacenPaque.listarPaquete();
+            StringBuilder jsonContructor = new StringBuilder();
+
+            jsonContructor.append("[\n");
+
+            for (int i = 0; i < miLista.size(); i++) {
+                ObjPaquete paque = miLista.get(i);
+
+                jsonContructor.append("  {\n");
+                jsonContructor.append("    \"id\": ").append(paque.getId()).append(",\n");
+                jsonContructor.append("    \"Nombre\": \"").append(paque.getNombre()).append("\",\n");
+                jsonContructor.append("    \"IdCultivo\": ").append(paque.getIdCultivo()).append(",\n");
+                jsonContructor.append("    \"IdAplicacion\": ").append(paque.getIdAplicacion()).append(",\n");
+                jsonContructor.append("    \"DiasSiembra\": ").append(paque.getDiasSiembra()).append(",\n");
+                jsonContructor.append("    \"Estado\": ").append(paque.getEstado()).append("\n");
+
+                //si no es el último objeto, se pone coma al cerrar la llave
+                if (i < miLista.size() - 1) {
+                    jsonContructor.append("  },\n");
+                } else {
+                    jsonContructor.append("  }\n");
+                }
+            }
+
+            jsonContructor.append("]");
+
+            FileWriter escritor = new FileWriter("Paquetes.json");
+            escritor.write(jsonContructor.toString());
+            escritor.close();
+
+            System.out.println("Paquetes guardados exitosamente en JSON.");
+        } catch (IOException e) {
+            aviso(e);
+        }
+    }
+
+    public void leerPaquetes(){
+        File archivo = new File("Paquetes.json");
+        if (!archivo.exists()) {
+            System.out.println("El archivo Paquetes.json no existe todavía.");
+            return;
+        }
+
+        try {
+            FileReader miArchivo = new FileReader(archivo);
+            BufferedReader lector = new BufferedReader(miArchivo);
+
+            StringBuilder contenido = new StringBuilder();
+            String linea = lector.readLine();
+
+            while (linea != null) {
+                contenido.append(linea.trim());
+                linea = lector.readLine();
+            }
+            lector.close();
+
+            String textoJson = contenido.toString().trim();
+
+            //si está vacío o solo tiene "[]", no hay nada que leer
+            if (textoJson.equals("[]") || textoJson.isEmpty()) {
+                return;
+            }
+
+            //quitamos el corchete inicial '[' y final ']'
+            textoJson = textoJson.substring(1, textoJson.length() - 1);
+
+            //separamos cada objeto por las llaves {}
+            String[] objetosJson = textoJson.split("\\},\\s*\\{");
+
+            for (int i = 0; i < objetosJson.length; i++) {
+                String objStr = objetosJson[i];
+
+                //limpiamos llaves y comillas sobrantes
+                String limpio = objStr.replace("{", "").replace("}", "").replace("\"", "").trim();
+                String[] pares = limpio.split(",");
+
+                ObjPaquete paque = new ObjPaquete();
+
+                for (int j = 0; j < pares.length; j++) {
+                    String par = pares[j];
+                    String[] partes = par.split(":");
+
+                    if (partes.length >= 2) {
+                        String clave = partes[0].trim();
+                        String valor = partes[1].trim();
+
+                        switch (clave) {
+                            case "id":
+                                paque.setId(Integer.parseInt(valor));
+                                break;
+                            case "Nombre":
+                                paque.setNombre(valor);
+                                break;
+                            case "IdCultivo":
+                                paque.setIdCultivo(Integer.parseInt(valor));
+                                break;
+                            case "IdAplicacion":
+                                paque.setIdAplicacion(Integer.parseInt(valor));
+                                break;
+                            case "DiasSiembra":
+                                paque.setDiasSiembra(Integer.parseInt(valor));
+                                break;
+                            case "Estado":
+                                paque.setEstado(Integer.parseInt(valor));
+                                break;
+                        }
+                    }
+                }
+                almacenPaque.agregarPaquete(paque);
+            }
+            System.out.println("Paquetes leídos correctamente desde JSON.");
+        } catch (IOException e) {
+            aviso(e);
+        }
+    }
 }

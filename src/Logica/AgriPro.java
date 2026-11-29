@@ -23,8 +23,8 @@ public class AgriPro {
         arch.crearArchivos("Usuarios");
         arch.crearArchivos("Cultivos");
         arch.crearArchivos("Agroquimicos");
-
         arch.crearArchivos("Aplicacion");
+        arch.crearArchivos("Paquetes");
         
     }
     
@@ -32,7 +32,7 @@ public class AgriPro {
         arch.leerUsuarios();
         arch.leerCultivos();
         arch.leerAgroquimicos();
-        
+        arch.leerPaquetes();
         arch.leerAplicaciones();
         
     }
