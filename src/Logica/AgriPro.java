@@ -25,6 +25,7 @@ public class AgriPro {
         arch.crearArchivos("Agroquimicos");
         arch.crearArchivos("Aplicacion");
         arch.crearArchivos("Paquetes");
+        arch.crearArchivos("Calendario");
         
     }
     
@@ -34,6 +35,7 @@ public class AgriPro {
         arch.leerAgroquimicos();
         arch.leerPaquetes();
         arch.leerAplicaciones();
+        arch.leerCalendario();
         
     }
     
