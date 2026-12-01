@@ -31,7 +31,7 @@ public class ArchivosE {
     EstructuraUser almacen = new EstructuraUser();
     EstructuraCultivo almacenCulti = new EstructuraCultivo();
     EstructuraAgroquimico almacenAgro = new EstructuraAgroquimico();
-    EstructuraLote almacenLote = new EstructuraLote();
+    private EstructuraLote almacenLote = new EstructuraLote();
     EstructuraAplicacion almacenApli = new EstructuraAplicacion();
 
     //mensaje de error
