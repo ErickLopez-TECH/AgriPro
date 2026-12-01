@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Datos;
+
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
@@ -13,32 +14,33 @@ import java.io.FileWriter;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
 import java.io.IOException;
+
 /**
  *
  * @author triamus
- * 
+ *
  * usuarios, cultivos, Agroquimico, aplicacion
  */
 public class ArchivosE {
-    
+
     //constructor
-    public ArchivosE(){
-        
+    public ArchivosE() {
+
     }
-    
+
     EstructuraUser almacen = new EstructuraUser();
     EstructuraCultivo almacenCulti = new EstructuraCultivo();
     EstructuraAgroquimico almacenAgro = new EstructuraAgroquimico();
-
+    EstructuraLote almacenLote = new EstructuraLote();
     EstructuraAplicacion almacenApli = new EstructuraAplicacion();
-    
+
     //mensaje de error
-    public void aviso(IOException e){
+    public void aviso(IOException e) {
         JOptionPane.showMessageDialog(null, e.toString(), "Atencion", JOptionPane.ERROR_MESSAGE);
     }
-    
+
     //-------metodos con cualquier archivo (crear/Limpiar)-------
-    public void crearArchivos(String nombreArch){
+    public void crearArchivos(String nombreArch) {
         File miArchivo = new File(nombreArch + ".json");
         try {
             if (miArchivo.createNewFile()) {
@@ -50,8 +52,8 @@ public class ArchivosE {
             aviso(e);
         }
     }
-    
-    public void limpiarArchivos(String nombreArch){
+
+    public void limpiarArchivos(String nombreArch) {
         try {
             PrintWriter escritor = new PrintWriter(nombreArch + ".json");
             escritor.print(""); // Deja el archivo limpio
@@ -61,21 +63,20 @@ public class ArchivosE {
             aviso(e);
         }
     }
-    
-   //-------Método para escribir los usuarios en formato JSON-------
-   
-    public void escribeUsuarios(){
-        
+
+    //-------Método para escribir los usuarios en formato JSON-------
+    public void escribeUsuarios() {
+
         try {
             ArrayList<ObjUsuario> miLista = almacen.listarUser();
             StringBuilder jsonContructor = new StringBuilder();
-            
+
             // Iniciamos el arreglo JSON 
             jsonContructor.append("[\n");
-            
+
             for (int i = 0; i < miLista.size(); i++) {
                 ObjUsuario usu = miLista.get(i);
-                
+
                 jsonContructor.append("  {\n");
                 jsonContructor.append("    \"id\": ").append(usu.getId()).append(",\n");
                 jsonContructor.append("    \"Cedula\": \"").append(usu.getCedula()).append("\",\n");
@@ -84,7 +85,7 @@ public class ArchivosE {
                 jsonContructor.append("    \"Clave\": \"").append(usu.getClave()).append("\",\n");
                 jsonContructor.append("    \"Rol\": ").append(usu.getRol()).append(",\n");
                 jsonContructor.append("    \"Estado\": ").append(usu.getEstado()).append("\n");
-                
+
                 // Si no es el último elemento, ponemos coma al cerrar la llave
                 if (i < miLista.size() - 1) {
                     jsonContructor.append("  },\n");
@@ -92,25 +93,24 @@ public class ArchivosE {
                     jsonContructor.append("  }\n");
                 }
             }
-            
+
             // Cerramos el arreglo JSON 
             jsonContructor.append("]");
-            
+
             // Escribimos todo
             FileWriter escritor = new FileWriter("Usuarios.json");
             escritor.write(jsonContructor.toString());
             escritor.close();
-            
+
             System.out.println("Usuarios guardados exitosamente en JSON.");
-            
+
         } catch (IOException e) {
             aviso(e);
         }
     }
-    
-    
-    public void leerUsuarios(){
-        
+
+    public void leerUsuarios() {
+
         File archivo = new File("Usuarios.json");
         if (!archivo.exists()) {
             System.out.println("El archivo Usuarios.json no existe todavía.");
@@ -120,189 +120,185 @@ public class ArchivosE {
         try {
             FileReader miArchivo = new FileReader(archivo);
             BufferedReader lector = new BufferedReader(miArchivo);
-            
+
             StringBuilder contenido = new StringBuilder();
             String linea = lector.readLine();
-            
-            while (linea != null) {                
+
+            while (linea != null) {
                 contenido.append(linea.trim());
                 linea = lector.readLine();
             }
             lector.close();
-            
+
             String textoJson = contenido.toString().trim();
-            
+
             // Si está vacío o solo tiene "[]", salimos
             if (textoJson.equals("[]") || textoJson.isEmpty()) {
                 return;
             }
-            
+
             // Quitamos el corchete inicial '[' y final ']'
             textoJson = textoJson.substring(1, textoJson.length() - 1);
-            
+
             // Separamos cada objeto por las llaves {}
             String[] objetosJson = textoJson.split("\\},\\s*\\{");
-            
+
             // Bucle for  para recorrer cada objeto JSON encontrado
             for (int i = 0; i < objetosJson.length; i++) {
                 String objStr = objetosJson[i];
-                
+
                 // Limpiamos llaves y comillas sobrantes
                 String limpio = objStr.replace("{", "").replace("}", "").replace("\"", "").trim();
                 String[] pares = limpio.split(",");
-                
+
                 ObjUsuario usu = new ObjUsuario();
-                
-                
+
                 for (int j = 0; j < pares.length; j++) {
                     String par = pares[j];
                     String[] partes = par.split(":");
-                    
-                    
+
                     if (partes.length >= 2) {
                         String clave = partes[0].trim();
                         String valor = partes[1].trim();
-                        
+
                         switch (clave) {
-                            case "id": 
-                                usu.setId(Integer.parseInt(valor)); 
+                            case "id":
+                                usu.setId(Integer.parseInt(valor));
                                 break;
-                            case "Cedula": 
-                                usu.setCedula(valor); 
+                            case "Cedula":
+                                usu.setCedula(valor);
                                 break;
-                            case "NombreCompleto": 
-                                usu.setNombreCompleto(valor); 
+                            case "NombreCompleto":
+                                usu.setNombreCompleto(valor);
                                 break;
-                            case "NombreUser": 
-                                usu.setNombreUser(valor); 
+                            case "NombreUser":
+                                usu.setNombreUser(valor);
                                 break;
-                            case "Clave": 
-                                usu.setClave(valor); 
+                            case "Clave":
+                                usu.setClave(valor);
                                 break;
-                            case "Rol": 
-                                usu.setRol(Integer.parseInt(valor)); 
+                            case "Rol":
+                                usu.setRol(Integer.parseInt(valor));
                                 break;
-                            case "Estado": 
-                                usu.setEstado(Integer.parseInt(valor)); 
+                            case "Estado":
+                                usu.setEstado(Integer.parseInt(valor));
                                 break;
                         }
                     }
                 }
-                
+
                 almacen.agregarUser(usu);
             }
-            
+
             System.out.println("Usuarios leídos correctamente desde JSON.");
-            
+
         } catch (IOException e) {
             aviso(e);
         }
     }
-    
-    
+
     //-------Método para escribir los cultivos en formato JSON-------
-    
-    public void escribeCultivos(){
+    public void escribeCultivos() {
         try {
             ArrayList<ObjCultivo> miLista = almacenCulti.listarCultivo();
             StringBuilder jsonContructor = new StringBuilder();
-            
+
             jsonContructor.append("[\n");
-            
+
             for (int i = 0; i < miLista.size(); i++) {
                 ObjCultivo culti = miLista.get(i);
-                
+
                 jsonContructor.append("  {\n");
                 jsonContructor.append("    \"id\": ").append(culti.getId()).append(",\n");
                 jsonContructor.append("    \"NombreComercial\": \"").append(culti.getNombreComer()).append("\",\n");
                 jsonContructor.append("    \"NombreCientifico\": \"").append(culti.getNombreCientifico()).append("\",\n");
                 jsonContructor.append("    \"Estado\": ").append(culti.getEstado()).append("\n");
-                
+
                 //validamos pata saber si es el ultimo obj o hay mas para poner una coma o no
                 if (i < miLista.size() - 1) {
                     jsonContructor.append("  },\n");
-                }else{
+                } else {
                     jsonContructor.append("   }\n");
                 }
             }
-            
+
             jsonContructor.append("]");
-            
+
             //escribimos
             FileWriter escritor = new FileWriter("Cultivos.json");
             escritor.write(jsonContructor.toString());
             escritor.close();
-            
+
             System.out.println("CUltivo guardados exitosamente en JSON.");
         } catch (IOException e) {
             aviso(e);
         }
     }
- 
-    public void leerCultivos(){
+
+    public void leerCultivos() {
         File archivo = new File("Cultivos.json");
         if (!archivo.exists()) {
             System.out.println("El archivo Cultivos.json no existe todavía.");
             return;
         }
-        
+
         try {
             FileReader miArchivo = new FileReader(archivo);
             BufferedReader lector = new BufferedReader(miArchivo);
-            
+
             StringBuilder contenido = new StringBuilder();
             String linea = lector.readLine();
-            
-            while (linea != null) {                
+
+            while (linea != null) {
                 contenido.append(linea.trim());
                 linea = lector.readLine();
             }
-            
+
             lector.close();
-            
+
             String textoJson = contenido.toString().trim();
-            
+
             if (textoJson.equals("[]") || textoJson.isEmpty()) {
                 return;
             }
-            
+
             // Quitamos el corchete inicial '[' y final ']'
             textoJson = textoJson.substring(1, textoJson.length() - 1);
-            
+
             // Separamos cada objeto por las llaves {}
             String[] objetosJson = textoJson.split("\\},\\s*\\{");
-            
+
             for (int i = 0; i < objetosJson.length; i++) {
                 String objStr = objetosJson[i];
-                
+
                 // Limpiamos llaves y comillas sobrantes
                 String limpio = objStr.replace("{", "").replace("}", "").replace("\"", "").trim();
                 String[] pares = limpio.split(",");
-                
+
                 ObjCultivo culti = new ObjCultivo();
-                
+
                 for (int j = 0; j < pares.length; j++) {
                     String par = pares[j];
                     String[] partes = par.split(":");
-                    
+
                     if (partes.length >= 2) {
                         String clave = partes[0].trim();
                         String valor = partes[1].trim();
-                        
+
                         switch (clave) {
                             case "id":
                                 culti.setId(Integer.parseInt(valor));
                                 break;
-                            
+
                             case "NombreComercial":
                                 culti.setNombreComer(valor);
                                 break;
-                            
+
                             case "NombreCientifico":
                                 culti.setNombreCientifico(valor);
                                 break;
-                              
-                            case  "Estado": 
+
+                            case "Estado":
                                 culti.setEstado(Integer.parseInt(valor));
                                 break;
                         }
@@ -315,71 +311,69 @@ public class ArchivosE {
             aviso(e);
         }
     }
-    
-    
+
     //metodos para escribir aplicaciones y leer en el json
-    public void escribeAplicacion(){
+    public void escribeAplicacion() {
         try {
             ArrayList<ObjAplicacion> miLista = almacenApli.listarAplicacion();
             StringBuilder jsonContructor = new StringBuilder();
-            
+
             jsonContructor.append("[\n");
-            
+
             for (int i = 0; i < miLista.size(); i++) {
                 ObjAplicacion aplicacion = miLista.get(i);
-                
+
                 jsonContructor.append("  {\n");
                 jsonContructor.append("    \"id\": ").append(aplicacion.getId()).append(",\n");
                 jsonContructor.append("    \"Nombre\": \"").append(aplicacion.getNombre()).append("\",\n");
                 jsonContructor.append("    \"Justificacion\": \"").append(aplicacion.getJustificacion()).append("\",\n");
                 jsonContructor.append("    \"Estado\": ").append(aplicacion.getEstado()).append(",\n");
                 jsonContructor.append("    \"Detalle\": [\n");
-                
-             
-            for (int d = 0; d < aplicacion.getDetalle().size(); d++) {
 
-                //Tomamos un detalle en la posición d
-                ObjDetalleAplicacion linea = aplicacion.getDetalle().get(d);
+                for (int d = 0; d < aplicacion.getDetalle().size(); d++) {
 
-                //Abrimos un objeto JSON para este detalle
-                jsonContructor.append("      {\n");
-                jsonContructor.append("        \"producto\": \"").append(linea.getProducto()).append("\",\n");
-                jsonContructor.append("        \"TipoAgroquimico\": \"").append(linea.getTipoAgroquimico()).append("\",\n");
-                jsonContructor.append("        \"dosisHectarea\": ").append(linea.getDosisHectarea()).append("\n");
+                    //Tomamos un detalle en la posición d
+                    ObjDetalleAplicacion linea = aplicacion.getDetalle().get(d);
 
-                //Si no es el último detalle, agregamos coma
-                if (d < aplicacion.getDetalle().size() - 1) {
-                    jsonContructor.append("      },\n");
-                } else {
-                    jsonContructor.append("      }\n");
+                    //Abrimos un objeto JSON para este detalle
+                    jsonContructor.append("      {\n");
+                    jsonContructor.append("        \"producto\": \"").append(linea.getProducto()).append("\",\n");
+                    jsonContructor.append("        \"TipoAgroquimico\": \"").append(linea.getTipoAgroquimico()).append("\",\n");
+                    jsonContructor.append("        \"dosisHectarea\": ").append(linea.getDosisHectarea()).append("\n");
+
+                    //Si no es el último detalle, agregamos coma
+                    if (d < aplicacion.getDetalle().size() - 1) {
+                        jsonContructor.append("      },\n");
+                    } else {
+                        jsonContructor.append("      }\n");
+                    }
                 }
-            }
 
-            // Cerramos el arreglo JSON de Detalle
-            jsonContructor.append("    ]\n");
-                
+                // Cerramos el arreglo JSON de Detalle
+                jsonContructor.append("    ]\n");
+
                 //validamos pata saber si es el ultimo obj o hay mas para poner una coma o no
                 if (i < miLista.size() - 1) {
                     jsonContructor.append("  },\n");
-                }else{
+                } else {
                     jsonContructor.append("   }\n");
                 }
             }
-            
+
             jsonContructor.append("]");
-            
+
             //escribimos
             FileWriter escritor = new FileWriter("Aplicacion.json");
             escritor.write(jsonContructor.toString());
             escritor.close();
-            
+
             System.out.println("Aplicacion guardados exitosamente en JSON.");
         } catch (IOException e) {
             aviso(e);
         }
     }
- 
-        //-------Método para leer las aplicaciones desde formato JSON
+
+    //-------Método para leer las aplicaciones desde formato JSON
     public void leerAplicaciones() {
         File archivo = new File("Aplicacion.json");
         if (!archivo.exists()) {
@@ -527,7 +521,7 @@ public class ArchivosE {
     }
 
     //-------Método para escribir los Agro Quimicos en formato JSON-------
-    public void escribeAgroquimicos(){
+    public void escribeAgroquimicos() {
         try {
             ArrayList<ObjAgroquimico> miLista = almacenAgro.listarAgroquimico();
             StringBuilder jsonConstructor = new StringBuilder();
@@ -570,7 +564,7 @@ public class ArchivosE {
         }
     }
 
-    public void leerAgroquimicos(){
+    public void leerAgroquimicos() {
         File archivo = new File("Agroquimicos.json");
         if (!archivo.exists()) {
             System.out.println("El archivo Agroquimicos.json no existe todavía.");
@@ -618,10 +612,10 @@ public class ArchivosE {
     }
 
     //Busca una clave dentro del texto de un objeto JSON y devuelve su valor sin comillas.
-    private String valorJson(String objeto, String clave){
+    private String valorJson(String objeto, String clave) {
         String buscar = "\"" + clave + "\":";
         int inicio = objeto.indexOf(buscar);
-        if (inicio == -1){
+        if (inicio == -1) {
             return "";
         }
 
@@ -629,17 +623,17 @@ public class ArchivosE {
         String resto = objeto.substring(inicio + buscar.length()).trim();
         String valor = "";
 
-        if (resto.startsWith("\"")){
+        if (resto.startsWith("\"")) {
             int fin = resto.indexOf("\"", 1);
             valor = resto.substring(1, fin);
-        } else{
+        } else {
             int fin = resto.length();
             int coma = resto.indexOf(",");
             int llave = resto.indexOf("}");
-            if (coma != -1 && coma < fin){
+            if (coma != -1 && coma < fin) {
                 fin = coma;
             }
-            if (llave != -1 && llave < fin){
+            if (llave != -1 && llave < fin) {
                 fin = llave;
             }
             valor = resto.substring(0, fin).trim();
@@ -649,8 +643,141 @@ public class ArchivosE {
 
     //Cambia las comillas dobles por simples: una comilla doble dentro del texto
     //cerraría el valor del JSON antes de tiempo
-    private String limpiarTexto(String texto){
+    private String limpiarTexto(String texto) {
         return texto.replace("\"", "'");
     }
-    
+
+    //--Método para escribir los lotes en formato JSON
+    public void escribeLotes() {
+        try {
+            ArrayList<ObjLote> miLista = almacenLote.listarLotes();
+            StringBuilder jsonContructor = new StringBuilder();
+
+            jsonContructor.append("[\n");
+
+            for (int i = 0; i < miLista.size(); i++) {
+                ObjLote lote = miLista.get(i);
+
+                jsonContructor.append("  {\n");
+                jsonContructor.append("    \"id\": ").append(lote.getId()).append(",\n");
+                jsonContructor.append("    \"Nombre\": \"").append(lote.getNombre()).append("\",\n");
+                jsonContructor.append("    \"IdCultivo\": ").append(lote.getIdCultivo()).append(",\n");
+                jsonContructor.append("    \"TipoMedida\": ").append(lote.getTipoMedida()).append(",\n");
+                jsonContructor.append("    \"Area\": ").append(lote.getArea()).append(",\n");
+                jsonContructor.append("    \"Hectareaje\": ").append(lote.getHectareaje()).append(",\n");
+                jsonContructor.append("    \"FechaSiembra\": \"").append(lote.getFechaSiembra()).append("\",\n");
+                jsonContructor.append("    \"Estado\": ").append(lote.getEstado()).append("\n");
+
+                //validamos pata saber si es el ultimo obj o hay mas para poner una coma o no
+                if (i < miLista.size() - 1) {
+                    jsonContructor.append("  },\n");
+                } else {
+                    jsonContructor.append("   }\n");
+                }
+            }
+
+            jsonContructor.append("]");
+
+            //escribimos
+            FileWriter escritor = new FileWriter("Lotes.json");
+            escritor.write(jsonContructor.toString());
+            escritor.close();
+
+            System.out.println("Lotes guardados exitosamente en JSON.");
+        } catch (IOException e) {
+            aviso(e);
+        }
+    }
+
+    public void leerLotes() {
+        File archivo = new File("Lotes.json");
+        if (!archivo.exists()) {
+            System.out.println("El archivo Lotes.json no existe todavía.");
+            return;
+        }
+
+        try {
+            FileReader miArchivo = new FileReader(archivo);
+            BufferedReader lector = new BufferedReader(miArchivo);
+
+            StringBuilder contenido = new StringBuilder();
+            String linea = lector.readLine();
+
+            while (linea != null) {
+                contenido.append(linea.trim());
+                linea = lector.readLine();
+            }
+
+            lector.close();
+
+            String textoJson = contenido.toString().trim();
+
+            if (textoJson.equals("[]") || textoJson.isEmpty()) {
+                return;
+            }
+
+            textoJson = textoJson.substring(1, textoJson.length() - 1);
+
+            // Separamos cada objeto por las llaves {}
+            String[] objetosJson = textoJson.split("\\},\\s*\\{");
+
+            for (int i = 0; i < objetosJson.length; i++) {
+                String objStr = objetosJson[i];
+
+                // Limpiamos llaves y comillas sobrantes
+                String limpio = objStr.replace("{", "").replace("}", "").replace("\"", "").trim();
+                String[] pares = limpio.split(",");
+
+                ObjLote lote = new ObjLote();
+
+                for (int j = 0; j < pares.length; j++) {
+                    String par = pares[j];
+                    String[] partes = par.split(":");
+
+                    if (partes.length >= 2) {
+                        String clave = partes[0].trim();
+                        String valor = partes[1].trim();
+
+                        switch (clave) {
+                            case "id":
+                                lote.setId(Integer.parseInt(valor));
+                                break;
+
+                            case "Nombre":
+                                lote.setNombre(valor);
+                                break;
+
+                            case "IdCultivo":
+                                lote.setIdCultivo(Integer.parseInt(valor));
+                                break;
+
+                            case "TipoMedida":
+                                lote.setTipoMedida(Integer.parseInt(valor));
+                                break;
+
+                            case "Area":
+                                lote.setArea(Double.parseDouble(valor));
+                                break;
+
+                            case "Hectareaje":
+                                lote.setHectareaje(Double.parseDouble(valor));
+                                break;
+
+                            case "FechaSiembra":
+                                lote.setFechaSiembra(valor);
+                                break;
+
+                            case "Estado":
+                                lote.setEstado(Integer.parseInt(valor));
+                                break;
+                        }
+                    }
+                }
+                almacenLote.agregarLote(lote);
+            }
+            System.out.println("Lotes leídos correctamente desde JSON.");
+        } catch (IOException e) {
+            aviso(e);
+        }
+    }
 }
