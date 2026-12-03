@@ -20,7 +20,6 @@ public class FrmHome extends javax.swing.JFrame {
      * Creates new form FrmHome
      */
     // private ObjUsuario usuarioActual;
-
     public FrmHome(/*ObjUsuario usuario*/) {
         initComponents();
         // this.usuarioActual = usuario;
@@ -412,7 +411,7 @@ public class FrmHome extends javax.swing.JFrame {
         // TODO add your handling code here:
         pnlSubReportes.setVisible(false);
         //try {
-            mostrarPanel(new PnlAgroquimicos());
+        mostrarPanel(new PnlAgroquimicos());
         /*} catch (Throwable t) {
             // Esto abrirá una ventana emergente con el error exacto y su causa
             javax.swing.JOptionPane.showMessageDialog(this, 
@@ -420,7 +419,7 @@ public class FrmHome extends javax.swing.JFrame {
                 "Diagnóstico de Error", 
                 javax.swing.JOptionPane.ERROR_MESSAGE);
         }*/
-       
+
 
     }//GEN-LAST:event_btnAgroActionPerformed
 
@@ -435,7 +434,7 @@ public class FrmHome extends javax.swing.JFrame {
     private void btnLotesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLotesActionPerformed
         // TODO add your handling code here:
         pnlSubReportes.setVisible(false);
-        mostrarPanel(new PnlAplicaciones());
+        mostrarPanel(new PnlLotes());
 
     }//GEN-LAST:event_btnLotesActionPerformed
 

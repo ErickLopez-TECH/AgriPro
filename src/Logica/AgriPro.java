@@ -8,8 +8,9 @@ import Datos.ArchivosE;
 import Presentacion.FrmHome;
 
 /**
- *git config user.name "Tu Nombre Específico"
-git config user.email "correo-especifico-para-este-proyecto@dominio.com"
+ * git config user.name "Tu Nombre Específico" git config user.email
+ * "correo-especifico-para-este-proyecto@dominio.com"
+ *
  * @author triamus
  */
 public class AgriPro {
@@ -18,27 +19,27 @@ public class AgriPro {
      * @param args the command line arguments
      */
     static ArchivosE arch = new ArchivosE();
-    
-    public static void crearArchivos(){
+
+    public static void crearArchivos() {
         arch.crearArchivos("Usuarios");
         arch.crearArchivos("Cultivos");
         arch.crearArchivos("Agroquimicos");
+        arch.crearArchivos("Lotes");
         arch.crearArchivos("Aplicacion");
         arch.crearArchivos("Paquetes");
         arch.crearArchivos("Calendario");
-        
     }
-    
-    public static void llenarListas(){
+
+    public static void llenarListas() {
         arch.leerUsuarios();
         arch.leerCultivos();
         arch.leerAgroquimicos();
-        arch.leerPaquetes();
+        arch.leerLotes();
         arch.leerAplicaciones();
+        arch.leerPaquetes();
         arch.leerCalendario();
-        
     }
-    
+
     public static void main(String[] args) {
         // TODO code application logic here
         crearArchivos();
@@ -47,5 +48,5 @@ public class AgriPro {
         miVentana.setLocale(null);
         miVentana.setVisible(true);
     }
-    
+
 }

@@ -137,7 +137,7 @@ public class PnlCultivos extends javax.swing.JPanel {
         lblId.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblId.setForeground(new java.awt.Color(70, 52, 35));
         lblId.setText("Identificador");
-        pnlTarjeta.add(lblId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 90, -1));
+        pnlTarjeta.add(lblId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 110, -1));
 
         txtId.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
         pnlTarjeta.add(txtId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 150, 28));
