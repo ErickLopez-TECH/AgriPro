@@ -460,7 +460,7 @@ public class FrmHome extends javax.swing.JFrame {
     private void btnRepCalendarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRepCalendarioActionPerformed
         // TODO add your handling code here:
         pnlSubReportes.setVisible(false);
-        mostrarPanel(new PnlCalendarioAplicaciones());
+        //mostrarPanel(new PnlCalendarioAplicaciones());
 
     }//GEN-LAST:event_btnRepCalendarioActionPerformed
 
@@ -486,10 +486,14 @@ public class FrmHome extends javax.swing.JFrame {
 
     private void btnPaqueteAplActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaqueteAplActionPerformed
         // TODO add your handling code here:
+        pnlSubReportes.setVisible(false);
+        mostrarPanel(new PnlPaquetes());
     }//GEN-LAST:event_btnPaqueteAplActionPerformed
 
     private void btnPaqueteApl1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaqueteApl1ActionPerformed
         // TODO add your handling code here:
+        pnlSubReportes.setVisible(false);
+        mostrarPanel(new PnlCalendario());
     }//GEN-LAST:event_btnPaqueteApl1ActionPerformed
 
     private void mostrarPanel(JPanel panel) {

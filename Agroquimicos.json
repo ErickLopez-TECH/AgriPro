@@ -25,5 +25,14 @@
     "DosisHectarea": 21.0,
     "Tipo": "Herbicidas",
     "Estado": 1
+  },
+  {
+    "id": 4,
+    "NombreComercial": "Agro Prueba",
+    "Reactivo": "Paraquat",
+    "Presentacion": "ml",
+    "DosisHectarea": 2.5,
+    "Tipo": "Herbicidas",
+    "Estado": 1
   }
 ]

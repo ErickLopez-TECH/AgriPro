@@ -34,7 +34,7 @@
     "id": 3,
     "Nombre": "Apli 3",
     "Justificacion": "x",
-    "Estado": 0,
+    "Estado": 1,
     "Detalle": [
       {
         "producto": "Gramoxone=1",

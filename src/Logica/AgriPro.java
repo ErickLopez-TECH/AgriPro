@@ -26,7 +26,8 @@ public class AgriPro {
         arch.crearArchivos("Agroquimicos");
         arch.crearArchivos("Lotes");
         arch.crearArchivos("Aplicacion");
-
+        arch.crearArchivos("Paquetes");
+        arch.crearArchivos("Calendario");
     }
 
     public static void llenarListas() {
@@ -35,7 +36,8 @@ public class AgriPro {
         arch.leerAgroquimicos();
         arch.leerLotes();
         arch.leerAplicaciones();
-
+        arch.leerPaquetes();
+        arch.leerCalendario();
     }
 
     public static void main(String[] args) {
