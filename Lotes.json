@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "Nombre": "aaa",
+    "IdCultivo": 1,
+    "TipoMedida": 0,
+    "Area": 22.0,
+    "Hectareaje": 22.0,
+    "FechaSiembra": "01/01/2024",
+    "Estado": 1
+   }
+]

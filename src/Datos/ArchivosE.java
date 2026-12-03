@@ -515,7 +515,7 @@ public class ArchivosE {
                 almacenApli.agregarAplicacion(aplicacion);
             }
 
-            System.out.println("Aplicaciones leídas correctamente desde JSON.");
+            System.out.println("Aplicaciones leidas correctamente desde JSON.");
 
         } catch (IOException | NumberFormatException e) {
             JOptionPane.showMessageDialog(null, e.toString(), "Atencion", JOptionPane.ERROR_MESSAGE);

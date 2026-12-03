@@ -17,6 +17,7 @@ public class EstructuraCalendario {
     //Para mostrar los nombres del cultivo y de la aplicación en la tabla
     EstructuraCultivo almacenCulti = new EstructuraCultivo();
     EstructuraAplicacion almacenApli = new EstructuraAplicacion();
+    EstructuraLote almacenLote = new EstructuraLote();
 
     //Constructor
     public EstructuraCalendario() {
@@ -63,6 +64,19 @@ public class EstructuraCalendario {
         }
         return resultado;
     }
+    
+    //Busca el nombre del lote a partir de su id
+    private String nombreLote(int idLote){
+        String resultado = "No encontrado";
+        ArrayList<ObjLote> misLotes = almacenLote.listarLotes();
+        for (int i = 0; i < misLotes.size(); i++){
+            if (misLotes.get(i).getId() == idLote){
+                resultado = misLotes.get(i).getNombre();
+                break;
+            }
+        }
+        return resultado;
+    }
 
     //Pone un cero adelante si el número tiene un solo dígito (5 pasa a 05)
     private String dosDigitos(int numero){
@@ -89,7 +103,7 @@ public class EstructuraCalendario {
 
             String[] fila = {
                 dosDigitos(registro.getDia()) + "/" + dosDigitos(registro.getMes()) + "/" + registro.getAnio(),
-                "Lote " + registro.getIdLote(), //se cambia por el nombre del lote cuando exista el módulo Lotes
+                nombreLote(registro.getIdLote()),
                 nombreCultivo(registro.getIdCultivo()),
                 nombreAplicacion(registro.getIdAplicacion())
             };

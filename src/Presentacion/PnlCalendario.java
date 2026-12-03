@@ -57,26 +57,6 @@ public class PnlCalendario extends JPanel {
         cmbCultivo.setSelectedIndex(-1);
     }
 
-    //Calcula las aplicaciones de TODOS los lotes activos del cultivo y las deja en la lista "calculados"
-    private void calcularCultivo(int idCultivo){
-        calculados.clear();
-
-        //-------- PROVISIONAL: un lote de prueba (BORRAR cuando exista el módulo Lotes) --------
-        ArrayList<ObjCalendario> deLote = misMetodos.calcularLote(1, idCultivo, "15/03/2026");
-        for (int j = 0; j < deLote.size(); j++){
-            calculados.add(deLote.get(j));
-        }
-        //-------- FIN PROVISIONAL --------
-
-        //-------- VERSIÓN FINAL (descomentar y ajustar nombres cuando exista Lotes) --------
-        //ArrayList<ObjLote> lotes = metodosLote.listarLotesActivos(idCultivo);
-        //for (int i = 0; i < lotes.size(); i++){
-        //    ArrayList<ObjCalendario> deLote = misMetodos.calcularLote(lotes.get(i).getId(), idCultivo, lotes.get(i).getFechaSiembra());
-        //    for (int j = 0; j < deLote.size(); j++){
-        //        calculados.add(deLote.get(j));
-        //    }
-        //}
-    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -238,7 +218,7 @@ public class PnlCalendario extends JPanel {
 
         //2. Calcular (todavía no se guarda nada)
         int idCultivo = cultivosActivos.get(cmbCultivo.getSelectedIndex()).getId();
-        calcularCultivo(idCultivo);
+        calculados = misMetodos.calcularCultivo(idCultivo);
 
         //3. Mostrar el resultado
         if (calculados.size() == 0){

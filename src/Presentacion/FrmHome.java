@@ -492,6 +492,8 @@ public class FrmHome extends javax.swing.JFrame {
 
     private void btnPaqueteApl1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaqueteApl1ActionPerformed
         // TODO add your handling code here:
+        pnlSubReportes.setVisible(false);
+        mostrarPanel(new PnlCalendario());
     }//GEN-LAST:event_btnPaqueteApl1ActionPerformed
 
     private void mostrarPanel(JPanel panel) {

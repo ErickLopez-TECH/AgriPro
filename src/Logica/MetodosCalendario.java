@@ -10,7 +10,8 @@ import Datos.EstructuraCalendario;
 import Datos.ObjCalendario;
 import Datos.ObjPaquete;
 import java.util.ArrayList;
-
+import Datos.EstructuraLote;
+import Datos.ObjLote;
 
 /**
  *
@@ -19,6 +20,7 @@ import java.util.ArrayList;
 public class MetodosCalendario {
     EstructuraCalendario almacen = new EstructuraCalendario();
     MetodosPaquete metodosPaque = new MetodosPaquete();
+    EstructuraLote almacenLote = new EstructuraLote();
 
     //funcion para obtener el id del registro de calendario de manera automática
     public int siguienteCalendario(){
@@ -150,4 +152,28 @@ public class MetodosCalendario {
         return resultado;
     }
     
+    //devuelve solo los lotes Activos de un cultivo
+    public ArrayList<ObjLote> listarLotesActivos(int idCultivo){
+        ArrayList<ObjLote> activos = new ArrayList<>();
+        ArrayList<ObjLote> misLotes = almacenLote.listarLotes();
+        for (int i = 0; i < misLotes.size(); i++){
+            if (misLotes.get(i).getIdCultivo() == idCultivo && misLotes.get(i).getEstado() == 1){
+                activos.add(misLotes.get(i));
+            }
+        }
+        return activos;
+    }
+
+    //Calcula las aplicaciones de TODOS los lotes activos de un cultivo (todavía sin guardar)
+    public ArrayList<ObjCalendario> calcularCultivo(int idCultivo){
+        ArrayList<ObjCalendario> resultado = new ArrayList<>();
+        ArrayList<ObjLote> lotes = listarLotesActivos(idCultivo);
+        for (int i = 0; i < lotes.size(); i++){
+            ArrayList<ObjCalendario> deLote = calcularLote(lotes.get(i).getId(), idCultivo, lotes.get(i).getFechaSiembra());
+            for (int j = 0; j < deLote.size(); j++){
+                resultado.add(deLote.get(j));
+            }
+        }
+        return resultado;
+    }
 }
