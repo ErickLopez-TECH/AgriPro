@@ -48,6 +48,8 @@ public class MetodosLote {
         if (tipoMedida == 2) {
             hectareas = area * 0.7;     //--1 manzana = 0.7 hectáreas 
         }
+        
+
         return hectareas;
     }
 }
