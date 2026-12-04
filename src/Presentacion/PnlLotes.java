@@ -11,6 +11,9 @@ import Datos.ObjCultivo;
 import Datos.ObjLote;
 import Logica.MetodosCultivo;
 import Logica.MetodosLote;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import javax.swing.JOptionPane;
 
 /**
@@ -66,12 +69,10 @@ public class PnlLotes extends javax.swing.JPanel {
         cmbEstado = new javax.swing.JComboBox<>();
         btnListar = new javax.swing.JButton();
         lblFecha = new javax.swing.JLabel();
-        cmbDia = new javax.swing.JComboBox<>();
-        cmbMes = new javax.swing.JComboBox<>();
-        cmbAnio = new javax.swing.JComboBox<>();
         lblArea = new javax.swing.JLabel();
         lblMedida = new javax.swing.JLabel();
         cmbMedida = new javax.swing.JComboBox<>();
+        dtpFechSiembra = new com.toedter.calendar.JDateChooser();
 
         setBackground(new java.awt.Color(247, 242, 228));
         setMaximumSize(new java.awt.Dimension(650, 630));
@@ -245,24 +246,6 @@ public class PnlLotes extends javax.swing.JPanel {
         lblFecha.setText("Fecha de siembra");
         pnlTarjeta.add(lblFecha, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 80, -1, -1));
 
-        cmbDia.setBackground(new java.awt.Color(255, 255, 255));
-        cmbDia.setForeground(new java.awt.Color(70, 52, 35));
-        cmbDia.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31" }));
-        cmbDia.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
-        pnlTarjeta.add(cmbDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 110, -1, -1));
-
-        cmbMes.setBackground(new java.awt.Color(255, 255, 255));
-        cmbMes.setForeground(new java.awt.Color(70, 52, 35));
-        cmbMes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12" }));
-        cmbMes.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
-        pnlTarjeta.add(cmbMes, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 110, -1, -1));
-
-        cmbAnio.setBackground(new java.awt.Color(255, 255, 255));
-        cmbAnio.setForeground(new java.awt.Color(70, 52, 35));
-        cmbAnio.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "2024", "2025", "2026", "2027" }));
-        cmbAnio.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
-        pnlTarjeta.add(cmbAnio, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 110, -1, -1));
-
         lblArea.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblArea.setForeground(new java.awt.Color(70, 52, 35));
         lblArea.setText("Área");
@@ -271,17 +254,19 @@ public class PnlLotes extends javax.swing.JPanel {
         lblMedida.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblMedida.setForeground(new java.awt.Color(70, 52, 35));
         lblMedida.setText("Tipo de medida");
-        pnlTarjeta.add(lblMedida, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 130, -1, -1));
+        pnlTarjeta.add(lblMedida, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 130, -1, -1));
 
         cmbMedida.setBackground(new java.awt.Color(255, 255, 255));
         cmbMedida.setForeground(new java.awt.Color(70, 52, 35));
         cmbMedida.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Hectáreas", "Metros cuadrados", "Manzanas" }));
         cmbMedida.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
-        pnlTarjeta.add(cmbMedida, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 150, 130, 30));
+        pnlTarjeta.add(cmbMedida, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 150, 130, 30));
+        pnlTarjeta.add(dtpFechSiembra, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 150, -1, -1));
 
         add(pnlTarjeta, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 70, 600, 290));
     }// </editor-fold>//GEN-END:initComponents
 
+    
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
 
 //--Validar que no haya campos vacíos
@@ -316,8 +301,16 @@ public class PnlLotes extends javax.swing.JPanel {
                     int tipoMedida = cmbMedida.getSelectedIndex(); //--0 ha / 1 m2 / 2 mz
                     double area = Double.parseDouble(txtArea.getText());
                     double hectareaje = misMetodos.convertirHectareas(area, tipoMedida);
-                    String fechaSiembra = cmbDia.getSelectedItem() + "/"
-                            + cmbMes.getSelectedItem() + "/" + cmbAnio.getSelectedItem();
+                    
+                    /*String fechaSiembra = cmbDia.getSelectedItem() + "/"
+                            + cmbMes.getSelectedItem() + "/" + cmbAnio.getSelectedItem();*/
+                    
+                    Date DatefechaSiembra= dtpFechSiembra.getDate();
+                    SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+                    
+                    String fechaSiembra = formato.format(DatefechaSiembra);
+                    
+                    
                     int estado = cmbEstado.getSelectedIndex(); //--0 Inactivo / 1 Activo
 
                     ObjLote miLote = new ObjLote(id, nombre, idCultivo, tipoMedida,
@@ -369,11 +362,17 @@ public class PnlLotes extends javax.swing.JPanel {
             cmbMedida.setSelectedIndex(miLote.getTipoMedida());
             cmbEstado.setSelectedIndex(miLote.getEstado());
 
-            //--Separar la fecha dd/MM/yyyy en sus combos
-            String[] fecha = miLote.getFechaSiembra().split("/");
-            cmbDia.setSelectedItem(fecha[0]);
-            cmbMes.setSelectedItem(fecha[1]);
-            cmbAnio.setSelectedItem(fecha[2]);
+            
+           String fechaTexto = miLote.getFechaSiembra(); 
+
+            if (fechaTexto != null && !fechaTexto.trim().isEmpty()) {
+                try {
+                    dtpFechSiembra.setDate(new SimpleDateFormat("dd/MM/yyyy").parse(fechaTexto.trim()));
+                } catch (ParseException e) {
+                    dtpFechSiembra.setDate(null);
+                }
+            } 
+            
         }
     }//GEN-LAST:event_tblDatosMouseClicked
 
@@ -393,10 +392,15 @@ public class PnlLotes extends javax.swing.JPanel {
                 cmbEstado.setSelectedIndex(miLote.getEstado());
 
                 //--Separar la fecha dd/MM/yyyy en sus combos
-                String[] fecha = miLote.getFechaSiembra().split("/");
-                cmbDia.setSelectedItem(fecha[0]);
-                cmbMes.setSelectedItem(fecha[1]);
-                cmbAnio.setSelectedItem(fecha[2]);
+                String fechaTexto = miLote.getFechaSiembra(); 
+
+                if (fechaTexto != null && !fechaTexto.trim().isEmpty()) {
+                    try {
+                        dtpFechSiembra.setDate(new SimpleDateFormat("yyyy/MM/dd").parse(fechaTexto.trim()));
+                    } catch (ParseException e) {
+                        dtpFechSiembra.setDate(null);
+                    }
+                } 
             }
         }
     }//GEN-LAST:event_btnBuscarActionPerformed
@@ -436,11 +440,9 @@ public class PnlLotes extends javax.swing.JPanel {
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnGuardar;
     private javax.swing.JButton btnListar;
-    private javax.swing.JComboBox<String> cmbAnio;
-    private javax.swing.JComboBox<String> cmbDia;
     private javax.swing.JComboBox<String> cmbEstado;
     private javax.swing.JComboBox<String> cmbMedida;
-    private javax.swing.JComboBox<String> cmbMes;
+    private com.toedter.calendar.JDateChooser dtpFechSiembra;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblArea;
     private javax.swing.JLabel lblDescripcion;

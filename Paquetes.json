@@ -10,9 +10,17 @@
   {
     "id": 3,
     "Nombre": "vv",
-    "IdCultivo": 1,
+    "IdCultivo": 4,
     "IdAplicacion": 2,
     "DiasSiembra": 44,
+    "Estado": 1
+  },
+  {
+    "id": 4,
+    "Nombre": "Paquete naranja",
+    "IdCultivo": 4,
+    "IdAplicacion": 1,
+    "DiasSiembra": 29,
     "Estado": 1
   }
 ]

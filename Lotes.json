@@ -1,12 +1,32 @@
 [
   {
     "id": 1,
-    "Nombre": "aaa",
+    "Nombre": "Lote Norte",
     "IdCultivo": 1,
     "TipoMedida": 0,
-    "Area": 22.0,
-    "Hectareaje": 22.0,
-    "FechaSiembra": "01/01/2024",
+    "Area": 5.0,
+    "Hectareaje": 5.0,
+    "FechaSiembra": "18/06/2023",
+    "Estado": 1
+  },
+  {
+    "id": 2,
+    "Nombre": "Lote Sur",
+    "IdCultivo": 1,
+    "TipoMedida": 0,
+    "Area": 1.0,
+    "Hectareaje": 1.0,
+    "FechaSiembra": "18/06/2030",
+    "Estado": 1
+  },
+  {
+    "id": 3,
+    "Nombre": "Lote 20",
+    "IdCultivo": 4,
+    "TipoMedida": 0,
+    "Area": 1.0,
+    "Hectareaje": 1.0,
+    "FechaSiembra": "18/06/2030",
     "Estado": 1
    }
 ]
