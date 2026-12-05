@@ -1,38 +1,20 @@
 [
   {
     "id": 1,
-    "Cedula": "1",
-    "NombreCompleto": "1",
-    "NombreUser": "1",
-    "Clave": "1",
-    "Rol": 0,
-    "Estado": 1
-  },
-  {
-    "id": 2,
-    "Cedula": "1",
-    "NombreCompleto": "1",
-    "NombreUser": "1",
-    "Clave": "1",
-    "Rol": 0,
-    "Estado": 1
-  },
-  {
-    "id": 3,
-    "Cedula": "1",
-    "NombreCompleto": "1",
-    "NombreUser": "2",
-    "Clave": "2",
-    "Rol": 0,
+    "Cedula": "12345678",
+    "NombreCompleto": "admin",
+    "NombreUser": "admin",
+    "Clave": "1234",
+    "Rol": 1,
     "Estado": 0
   },
   {
-    "id": 4,
-    "Cedula": "155852559332",
-    "NombreCompleto": "Erick Lopez",
-    "NombreUser": "erick",
-    "Clave": "2026",
-    "Rol": 1,
+    "id": 2,
+    "Cedula": "12345678",
+    "NombreCompleto": "EDD",
+    "NombreUser": "Normal",
+    "Clave": "1234",
+    "Rol": 0,
     "Estado": 0
   }
 ]

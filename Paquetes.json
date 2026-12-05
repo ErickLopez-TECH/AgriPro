@@ -1,26 +1,50 @@
 [
   {
     "id": 1,
-    "Nombre": "Paquete Tomate q",
+    "Nombre": "Limpieza inicial Tomate",
     "IdCultivo": 1,
     "IdAplicacion": 1,
-    "DiasSiembra": 30,
+    "DiasSiembra": 1,
+    "Estado": 1
+  },
+  {
+    "id": 2,
+    "Nombre": "Escudo foliar Chile",
+    "IdCultivo": 2,
+    "IdAplicacion": 2,
+    "DiasSiembra": 15,
     "Estado": 1
   },
   {
     "id": 3,
-    "Nombre": "vv",
-    "IdCultivo": 4,
-    "IdAplicacion": 2,
-    "DiasSiembra": 44,
+    "Nombre": "Control de plagas Yuca",
+    "IdCultivo": 3,
+    "IdAplicacion": 4,
+    "DiasSiembra": 30,
     "Estado": 1
   },
   {
     "id": 4,
-    "Nombre": "Paquete naranja",
+    "Nombre": "Refuerzo fitosanitario Piña",
     "IdCultivo": 4,
-    "IdAplicacion": 1,
-    "DiasSiembra": 29,
+    "IdAplicacion": 3,
+    "DiasSiembra": 45,
+    "Estado": 1
+  },
+  {
+    "id": 5,
+    "Nombre": "Desinfección inicial Tomate",
+    "IdCultivo": 1,
+    "IdAplicacion": 2,
+    "DiasSiembra": 1,
+    "Estado": 1
+  },
+  {
+    "id": 6,
+    "Nombre": "Protección inicial Chile",
+    "IdCultivo": 2,
+    "IdAplicacion": 4,
+    "DiasSiembra": 1,
     "Estado": 1
   }
 ]

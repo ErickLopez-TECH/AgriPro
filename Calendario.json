@@ -1,7 +1,25 @@
 [
   {
-    "id": 1,
-    "Dia": 31,
+    "id": 3,
+    "Dia": 4,
+    "Mes": 1,
+    "Anio": 2027,
+    "IdLote": 3,
+    "IdCultivo": 3,
+    "IdAplicacion": 4
+  },
+  {
+    "id": 4,
+    "Dia": 19,
+    "Mes": 1,
+    "Anio": 2027,
+    "IdLote": 4,
+    "IdCultivo": 4,
+    "IdAplicacion": 3
+  },
+  {
+    "id": 9,
+    "Dia": 6,
     "Mes": 12,
     "Anio": 2026,
     "IdLote": 1,
@@ -9,12 +27,30 @@
     "IdAplicacion": 1
   },
   {
-    "id": 2,
-    "Dia": 14,
-    "Mes": 1,
-    "Anio": 2027,
+    "id": 10,
+    "Dia": 6,
+    "Mes": 12,
+    "Anio": 2026,
     "IdLote": 1,
     "IdCultivo": 1,
     "IdAplicacion": 2
+  },
+  {
+    "id": 11,
+    "Dia": 20,
+    "Mes": 12,
+    "Anio": 2026,
+    "IdLote": 2,
+    "IdCultivo": 2,
+    "IdAplicacion": 2
+  },
+  {
+    "id": 12,
+    "Dia": 6,
+    "Mes": 12,
+    "Anio": 2026,
+    "IdLote": 2,
+    "IdCultivo": 2,
+    "IdAplicacion": 4
   }
 ]

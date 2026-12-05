@@ -6,11 +6,15 @@
 //******CONTENIDO TEMPORAL (EN LO QUE SE HACE LOTES)*****************
 package Logica;
 
+import Datos.EstructuraAplicacion;
 import Datos.EstructuraCalendario;
+import Datos.EstructuraCultivo;
 import Datos.ObjCalendario;
 import Datos.ObjPaquete;
 import java.util.ArrayList;
 import Datos.EstructuraLote;
+import Datos.ObjAplicacion;
+import Datos.ObjCultivo;
 import Datos.ObjLote;
 
 /**
@@ -21,7 +25,50 @@ public class MetodosCalendario {
     EstructuraCalendario almacen = new EstructuraCalendario();
     MetodosPaquete metodosPaque = new MetodosPaquete();
     EstructuraLote almacenLote = new EstructuraLote();
+    EstructuraCultivo almacenCultivo = new EstructuraCultivo();
+    EstructuraAplicacion almacenapli = new EstructuraAplicacion();
 
+    public ObjAplicacion buscarApli(int id){
+        ObjAplicacion miapli= null;
+        
+        ArrayList<ObjAplicacion> miLista = almacenapli.listarAplicacion();
+        
+        for (int i = 0; i < miLista.size(); i++) {
+            if (miLista.get(i).getId() == id) {
+            miapli = miLista.get(i);
+            }
+           
+        }
+        return miapli;
+    }
+    
+    public ObjCultivo buscarCultivo(int id){
+        ObjCultivo miCultivo= null;
+        
+        ArrayList<ObjCultivo> miLista = almacenCultivo.listarCultivo();
+        
+        for (int i = 0; i < miLista.size(); i++) {
+            if (miLista.get(i).getId() == id) {
+            miCultivo = miLista.get(i);
+            }
+           
+        }
+        return miCultivo;
+    }
+    
+    public ObjLote buscarLote(int id){
+        ObjLote miLote= null;
+        
+        ArrayList<ObjLote> miLista = almacenLote.listarLotes();
+        
+        for (int i = 0; i < miLista.size(); i++) {
+            if (miLista.get(i).getId() == id) {
+            miLote = miLista.get(i);
+            }
+           
+        }
+        return miLote;
+    }
     //funcion para obtener el id del registro de calendario de manera automática
     public int siguienteCalendario(){
         int resultado = 0;

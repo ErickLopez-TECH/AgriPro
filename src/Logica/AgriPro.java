@@ -5,7 +5,10 @@
 package Logica;
 
 import Datos.ArchivosE;
+import Datos.EstructuraUser;
+import Datos.ObjUsuario;
 import Presentacion.FrmHome;
+import java.util.ArrayList;
 
 /**
  * git config user.name "Tu Nombre Específico" git config user.email
@@ -19,6 +22,7 @@ public class AgriPro {
      * @param args the command line arguments
      */
     static ArchivosE arch = new ArchivosE();
+    static EstructuraUser almacen = new EstructuraUser();
 
     public static void crearArchivos() {
         arch.crearArchivos("Usuarios");
@@ -44,7 +48,9 @@ public class AgriPro {
         // TODO code application logic here
         crearArchivos();
         llenarListas();
-        FrmHome miVentana = new FrmHome();
+        
+        ObjUsuario miUser = almacen.listarUser().get(0);
+        FrmHome miVentana = new FrmHome(miUser);
         miVentana.setLocale(null);
         miVentana.setVisible(true);
     }

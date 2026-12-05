@@ -4,6 +4,7 @@
  */
 package Presentacion;
 
+import Datos.ObjUsuario;
 import javax.swing.JPanel;
 import org.netbeans.lib.awtextra.AbsoluteConstraints;
 
@@ -14,18 +15,21 @@ import org.netbeans.lib.awtextra.AbsoluteConstraints;
 public class FrmHome extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmHome.class.getName());
-    static boolean btnPress = false;
+    
 
     /**
      * Creates new form FrmHome
      */
-    // private ObjUsuario usuarioActual;
-    public FrmHome(/*ObjUsuario usuario*/) {
+     private ObjUsuario usuarioActual;
+     
+    public FrmHome(ObjUsuario usuario) {
         initComponents();
-        // this.usuarioActual = usuario;
-        //lblUsuario.setText("Usuario: " + usuario.getNomUsuario());
+        
+        this.usuarioActual = usuario;
+        lblUsuario.setText("Usuario: " + usuario.getNombreCompleto());
 
     }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -398,13 +402,13 @@ public class FrmHome extends javax.swing.JFrame {
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         // TODO add your handling code here:
-        /*   pnlSubReportes.setVisible(false);
+           pnlSubReportes.setVisible(false);
 
         // Restricción por rol: solo el administrador (0) usa estas opciones
-        if (usuarioActual.getRol() != 0){
+        if (usuarioActual.getRol() != 1){
             btnUsuarios.setVisible(false);
-            btnCargaDatos.setVisible(false);
-        }*/
+            btnLotes.setVisible(false);
+        }
     }//GEN-LAST:event_formWindowOpened
 
     private void btnAgroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgroActionPerformed
@@ -460,7 +464,7 @@ public class FrmHome extends javax.swing.JFrame {
     private void btnRepCalendarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRepCalendarioActionPerformed
         // TODO add your handling code here:
         pnlSubReportes.setVisible(false);
-        //mostrarPanel(new PnlCalendarioAplicaciones());
+        mostrarPanel(new PnlCalendarioAplicaciones());
 
     }//GEN-LAST:event_btnRepCalendarioActionPerformed
 
@@ -524,7 +528,7 @@ public class FrmHome extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {
-            new FrmHome().setVisible(true);
+            new FrmHome(null).setVisible(true);
         });
     }
 

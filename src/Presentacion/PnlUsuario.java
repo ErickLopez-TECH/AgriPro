@@ -23,10 +23,8 @@ public class PnlUsuario extends JPanel {
     MetodosUser misMetodos = new MetodosUser();
     EstructuraUser almacen = new EstructuraUser();
     ArchivosE arch = new ArchivosE();
-   // private ObjUsuario usuarioActual; // usuario que inició sesión (para la bitácora)
-    private String nombreUser;
-    static String seccion = "Empleados";
-    static String movimiento;
+   
+    
     
 
     public PnlUsuario(/*ObjUsuario usuario*/) {
@@ -34,28 +32,21 @@ public class PnlUsuario extends JPanel {
         
         //this.usuarioActual = usuario;
         //this.nombreUser = usuario.getNomUsuario();
-        tblEmpleados.setModel(almacen.mostrarUser());
+        tblUser.setModel(almacen.mostrarUser());
         
     }
     
     
     
-    //------------------------------Métodos auxiliares------------------------------//
-    // Pasa los datos de un empleado a los campos de la pantalla
-    /*private void cargarEmpleado(ObjEmpleado miEmpleado){
-        txtId.setText(String.valueOf(miEmpleado.getId()));
-        txtCedula.setText(miEmpleado.getCedula());
-        txtNombre.setText(miEmpleado.getNombre());
-        txtApellido1.setText(miEmpleado.getApellido1());
-        txtApellido2.setText(miEmpleado.getApellido2());
-        txtTelefono.setText(miEmpleado.getTelefono());
-        txtDireccion.setText(miEmpleado.getDireccion());
-        cmbEstado.setSelectedIndex(miEmpleado.getEstado());
-    }*/
+    
 
     // Deja los campos listos para un empleado nuevo
     private void limpiarCampos(){
-        
+        txtCedula.setText("");
+        txtId.setText("");
+        txtNombre.setText("");
+        txtUser.setText("");
+        pswClave.setText("");
     }
 
     /**
@@ -91,7 +82,7 @@ public class PnlUsuario extends JPanel {
         cmbRol = new javax.swing.JComboBox<>();
         pnlSubrayado2 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblEmpleados = new javax.swing.JTable();
+        tblUser = new javax.swing.JTable();
 
         pnlSubrayado.setBackground(new java.awt.Color(232, 178, 58));
 
@@ -125,8 +116,13 @@ public class PnlUsuario extends JPanel {
         btnBuscar.setBackground(new java.awt.Color(247, 242, 228));
         btnBuscar.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         btnBuscar.setForeground(new java.awt.Color(70, 52, 35));
-        btnBuscar.setText("...");
+        btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/lupa.png"))); // NOI18N
         btnBuscar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        btnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarActionPerformed(evt);
+            }
+        });
         pnlTarjeta.add(btnBuscar, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 30, 30, 30));
 
         lblEstado1.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -142,6 +138,11 @@ public class PnlUsuario extends JPanel {
         pnlTarjeta.add(cmbEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 170, 160, 28));
 
         txtId.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        txtId.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtIdKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 120, -1));
 
         lblCedula.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -150,6 +151,11 @@ public class PnlUsuario extends JPanel {
         pnlTarjeta.add(lblCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, -1, -1));
 
         txtCedula.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        txtCedula.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtCedulaKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 30, 140, -1));
 
         lblNombre.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -158,6 +164,11 @@ public class PnlUsuario extends JPanel {
         pnlTarjeta.add(lblNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 10, -1, -1));
 
         txtNombre.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtNombreKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 30, 140, -1));
 
         lblUser.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -166,6 +177,11 @@ public class PnlUsuario extends JPanel {
         pnlTarjeta.add(lblUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, -1, -1));
 
         txtUser.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        txtUser.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtUserKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 140, -1));
 
         lblClave.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -183,6 +199,7 @@ public class PnlUsuario extends JPanel {
 
         btnGuardar.setBackground(new java.awt.Color(86, 140, 72));
         btnGuardar.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/guardar.png"))); // NOI18N
         btnGuardar.setText("  Guardar");
         btnGuardar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
@@ -194,6 +211,7 @@ public class PnlUsuario extends JPanel {
 
         btnBorrar.setBackground(new java.awt.Color(184, 84, 60));
         btnBorrar.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        btnBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/boton-eliminar.png"))); // NOI18N
         btnBorrar.setText("  Borrar");
         btnBorrar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED, null, java.awt.Color.gray, null, null));
         btnBorrar.setBorderPainted(false);
@@ -211,7 +229,7 @@ public class PnlUsuario extends JPanel {
         cmbRol.setBackground(new java.awt.Color(255, 255, 255));
         cmbRol.setFont(new java.awt.Font("Tahoma", 0, 13)); // NOI18N
         cmbRol.setForeground(new java.awt.Color(70, 52, 35));
-        cmbRol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Normal", "Admin" }));
+        cmbRol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Normal", "Administrador" }));
         cmbRol.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
         pnlTarjeta.add(cmbRol, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 100, 160, 28));
 
@@ -223,8 +241,8 @@ public class PnlUsuario extends JPanel {
         jScrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
         jScrollPane2.setViewportBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
 
-        tblEmpleados.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-        tblEmpleados.setModel(new javax.swing.table.DefaultTableModel(
+        tblUser.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        tblUser.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -232,13 +250,13 @@ public class PnlUsuario extends JPanel {
 
             }
         ));
-        tblEmpleados.setFillsViewportHeight(true);
-        tblEmpleados.addMouseListener(new java.awt.event.MouseAdapter() {
+        tblUser.setFillsViewportHeight(true);
+        tblUser.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                tblEmpleadosMouseClicked(evt);
+                tblUserMouseClicked(evt);
             }
         });
-        jScrollPane2.setViewportView(tblEmpleados);
+        jScrollPane2.setViewportView(tblUser);
 
         add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 400, 600, 210));
     }// </editor-fold>//GEN-END:initComponents
@@ -267,12 +285,7 @@ public class PnlUsuario extends JPanel {
             JOptionPane.showMessageDialog(null, "Vacio", "Aviso Importante", JOptionPane.WARNING_MESSAGE);
             return;
         }
-       /* if (misMetodos.cedulaDuplicada(cedula, id)){
-            JOptionPane.showMessageDialog(null, "Ya existe un empleado con esa cédula", "Aviso Importante", JOptionPane.WARNING_MESSAGE);
-            return;
-        }*/
-
-        // 3. Crear o modificar
+       
         ObjUsuario miuser = new ObjUsuario(id, cedula, nombre, nombreUser, clave, rol, estado);
         int indice = misMetodos.buscarUserId(id);
 
@@ -281,17 +294,18 @@ public class PnlUsuario extends JPanel {
             almacen.agregarUser(miuser);
             JOptionPane.showMessageDialog(null, "Empleado agregado correctamente");
             
-            movimiento = "Agrego";
+            
             
         } else{
             almacen.editarUser(indice, miuser);
             JOptionPane.showMessageDialog(null, "Empleado modificado correctamente");
             
-            movimiento = "Edito";
+            
         }
-
         
-        tblEmpleados.setModel(almacen.mostrarUser());
+        limpiarCampos();
+        
+        tblUser.setModel(almacen.mostrarUser());
         arch.escribeUsuarios();
         
         
@@ -299,12 +313,12 @@ public class PnlUsuario extends JPanel {
 
     private void btnBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarActionPerformed
         // TODO add your handling code here:
-      /*  if (txtId.getText().equals("")){
+        if (txtId.getText().equals("")){
             JOptionPane.showMessageDialog(null, "Seleccione o busque un empleado para borrar", "Aviso Importante", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        int indice = misMetodos.buscarEmpleado(Integer.parseInt(txtId.getText()));
+        int indice = misMetodos.buscarUserId(Integer.parseInt(txtId.getText()));
 
         if (indice == -1){
             JOptionPane.showMessageDialog(null, "No existe un empleado con esa identificación", "Aviso Importante", JOptionPane.WARNING_MESSAGE);
@@ -313,29 +327,105 @@ public class PnlUsuario extends JPanel {
 
         int respuesta = JOptionPane.showConfirmDialog(null, "¿Desea borrar a este empleado?", "Confirmar", JOptionPane.YES_NO_OPTION);
         if (respuesta == JOptionPane.YES_OPTION){
-            almacen.quitarEmpleado(indice);
-            tblEmpleados.setModel(almacen.mostrarEmpleados());
+            almacen.quitarUser(indice);
+            tblUser.setModel(almacen.mostrarUser());
             limpiarCampos();
             
-            movimiento = "Elimino";
-            int idBitacora = metodosBita.siguienteBitacora();
-            ObjBitacora miBitacora = new ObjBitacora(idBitacora, nombreUser, seccion, movimiento);
-            almacenBitacora.agregarBitacora(miBitacora);
-        }*/
+            
+        }
     }//GEN-LAST:event_btnBorrarActionPerformed
 
     private void pswClaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pswClaveActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_pswClaveActionPerformed
 
-    private void tblEmpleadosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblEmpleadosMouseClicked
+    private void cargarUserId(int idBuscado) {
+        for (int fila = 0; fila < tblUser.getRowCount(); fila++) {
+            Object valorId = tblUser.getValueAt(fila, 0);
+            if (valorId != null && Integer.parseInt(valorId.toString().trim()) == idBuscado) {
+                cargarUserFila(fila);
+                return;
+            }
+        }
+        JOptionPane.showMessageDialog(this, "No se encontró un usuario con el ID: " + idBuscado);
+    }
+    
+    private void cargarUserFila(int fila) {
+        if (fila < 0 || fila >= tblUser.getRowCount()) {
+            return;
+        }
+
+        int id = Integer.parseInt(tblUser.getValueAt(fila, 0).toString().trim());
+        String nombreUser = tblUser.getValueAt(fila, 1).toString();
+        String nombre = tblUser.getValueAt(fila, 2).toString();
+        String cedula = tblUser.getValueAt(fila, 3).toString();
+
+        txtId.setText(String.valueOf(id));
+        txtUser.setText(nombreUser);
+        txtNombre.setText(nombre);
+        txtCedula.setText(cedula);
+
+        
+        int indice = misMetodos.buscarUserId(id);
+        if (indice != -1) {
+            ObjUsuario miUser = almacen.listarUser().get(indice); 
+            if (miUser != null && miUser.getClave() != null) {
+                pswClave.setText(miUser.getClave());
+            }
+        }
+
+        cmbRol.setSelectedItem(tblUser.getValueAt(fila, 4).toString().trim());
+        cmbEstado.setSelectedItem(tblUser.getValueAt(fila, 5).toString().trim());
+    }
+    private void tblUserMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblUserMouseClicked
         // TODO add your handling code here:
-        // La fila de la tabla coincide con la posición del empleado en la lista
-        /*  int fila = tblEmpleados.getSelectedRow();
+        
+        int fila = tblUser.getSelectedRow();
         if (fila != -1){
-            cargarEmpleado(almacen.listarEmpleados().get(fila));
-        }*/
-    }//GEN-LAST:event_tblEmpleadosMouseClicked
+            cargarUserFila(fila);
+        }
+    }//GEN-LAST:event_tblUserMouseClicked
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        // TODO add your handling code here:
+        int id = 0;
+        try {
+            id = Integer.parseInt(txtId.getText());
+            
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "No se permite valores que no sean numericos");
+            return;
+        }
+        cargarUserId(id);
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    private void txtIdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtIdKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtCedula.requestFocus();
+        }
+    }//GEN-LAST:event_txtIdKeyPressed
+
+    private void txtCedulaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCedulaKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtNombre.requestFocus();
+        }
+    }//GEN-LAST:event_txtCedulaKeyPressed
+
+    private void txtNombreKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNombreKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtUser.requestFocus();
+        }
+    }//GEN-LAST:event_txtNombreKeyPressed
+
+    private void txtUserKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtUserKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            pswClave.requestFocus();
+        }
+    }//GEN-LAST:event_txtUserKeyPressed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -359,7 +449,7 @@ public class PnlUsuario extends JPanel {
     private javax.swing.JPanel pnlSubrayado2;
     private javax.swing.JPanel pnlTarjeta;
     private javax.swing.JPasswordField pswClave;
-    private javax.swing.JTable tblEmpleados;
+    private javax.swing.JTable tblUser;
     private javax.swing.JTextField txtCedula;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtNombre;

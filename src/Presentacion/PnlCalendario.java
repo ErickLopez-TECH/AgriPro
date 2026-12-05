@@ -148,6 +148,7 @@ public class PnlCalendario extends JPanel {
         btnCalcular.setBackground(new java.awt.Color(102, 102, 255));
         btnCalcular.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         btnCalcular.setForeground(new java.awt.Color(255, 255, 255));
+        btnCalcular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/budget.png"))); // NOI18N
         btnCalcular.setText("Calcular");
         btnCalcular.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnCalcular.addActionListener(new java.awt.event.ActionListener() {

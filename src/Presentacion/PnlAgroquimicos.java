@@ -177,6 +177,11 @@ public class PnlAgroquimicos extends JPanel {
         pnlTarjeta.add(lblId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 120, -1));
 
         txtId.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        txtId.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtIdKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 150, 28));
 
         btnBuscar.setBackground(new java.awt.Color(247, 242, 228));
@@ -197,6 +202,11 @@ public class PnlAgroquimicos extends JPanel {
         pnlTarjeta.add(lblNombreComercial, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, -1, -1));
 
         txtNombreComercial.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        txtNombreComercial.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtNombreComercialKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtNombreComercial, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 30, 160, 28));
 
         lblReactivo.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -205,6 +215,16 @@ public class PnlAgroquimicos extends JPanel {
         pnlTarjeta.add(lblReactivo, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 10, -1, -1));
 
         txtReactivo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        txtReactivo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtReactivoActionPerformed(evt);
+            }
+        });
+        txtReactivo.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtReactivoKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtReactivo, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 30, 160, 28));
 
         lblPresentacion.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -213,6 +233,11 @@ public class PnlAgroquimicos extends JPanel {
         pnlTarjeta.add(lblPresentacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, -1, -1));
 
         txtPresentacion.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        txtPresentacion.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtPresentacionKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtPresentacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 380, 28));
 
         lblEstado.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -223,6 +248,8 @@ public class PnlAgroquimicos extends JPanel {
         cmbEstado.setFont(new java.awt.Font("Tahoma", 0, 13)); // NOI18N
         cmbEstado.setForeground(new java.awt.Color(70, 52, 35));
         cmbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Inactivo", "Activo" }));
+        cmbEstado.setSelectedIndex(1);
+        cmbEstado.setToolTipText("");
         cmbEstado.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
         pnlTarjeta.add(cmbEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 100, 160, 28));
 
@@ -243,6 +270,12 @@ public class PnlAgroquimicos extends JPanel {
         lblDosis.setForeground(new java.awt.Color(70, 52, 35));
         lblDosis.setText("Dosis por hectárea:");
         pnlTarjeta.add(lblDosis, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 140, -1, -1));
+
+        txtDosis.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtDosisKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtDosis, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 380, 30));
 
         lblTipo.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -365,6 +398,45 @@ public class PnlAgroquimicos extends JPanel {
         tblAgroquimicos.setModel(almacen.mostrarAgroquimico());
         limpiarCampos();
     }//GEN-LAST:event_btnListarActionPerformed
+
+    private void txtIdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtIdKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtNombreComercial.requestFocus();
+        }
+    }//GEN-LAST:event_txtIdKeyPressed
+
+    private void txtNombreComercialKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNombreComercialKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtReactivo.requestFocus();
+        }
+    }//GEN-LAST:event_txtNombreComercialKeyPressed
+
+    private void txtReactivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtReactivoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtReactivoActionPerformed
+
+    private void txtReactivoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtReactivoKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtPresentacion.requestFocus();
+        }
+    }//GEN-LAST:event_txtReactivoKeyPressed
+
+    private void txtDosisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDosisKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            cmbEstado.requestFocus();
+        }
+    }//GEN-LAST:event_txtDosisKeyPressed
+
+    private void txtPresentacionKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPresentacionKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtDosis.requestFocus();
+        }
+    }//GEN-LAST:event_txtPresentacionKeyPressed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

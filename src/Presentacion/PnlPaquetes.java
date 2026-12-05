@@ -217,6 +217,11 @@ public class PnlPaquetes extends JPanel {
         pnlTarjeta.add(lblId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 40, -1));
 
         txtId.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        txtId.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtIdKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 150, 28));
 
         btnBuscar.setBackground(new java.awt.Color(247, 242, 228));
@@ -237,6 +242,11 @@ public class PnlPaquetes extends JPanel {
         pnlTarjeta.add(lblNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 10, -1, -1));
 
         txtNombre.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtNombreKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 30, 370, 30));
 
         lblDias.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -255,6 +265,7 @@ public class PnlPaquetes extends JPanel {
         cmbEstado.setFont(new java.awt.Font("Tahoma", 0, 13)); // NOI18N
         cmbEstado.setForeground(new java.awt.Color(70, 52, 35));
         cmbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Inactivo", "Activo" }));
+        cmbEstado.setSelectedIndex(1);
         cmbEstado.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
         pnlTarjeta.add(cmbEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 100, 90, 28));
 
@@ -394,6 +405,20 @@ public class PnlPaquetes extends JPanel {
         tblPaquetes.setModel(almacen.mostrarPaquete());
         limpiarCampos();
     }//GEN-LAST:event_btnListarActionPerformed
+
+    private void txtIdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtIdKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtNombre.requestFocus();
+        }
+    }//GEN-LAST:event_txtIdKeyPressed
+
+    private void txtNombreKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNombreKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtDias.requestFocus();
+        }
+    }//GEN-LAST:event_txtNombreKeyPressed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
