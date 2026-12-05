@@ -471,7 +471,7 @@ public class FrmHome extends javax.swing.JFrame {
     private void btnRepConsumoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRepConsumoActionPerformed
         // TODO add your handling code here:
         pnlSubReportes.setVisible(false);
-        //mostrarPanel(new PnlRepCViati());
+        mostrarPanel(new PnlRepConsumo());
 
     }//GEN-LAST:event_btnRepConsumoActionPerformed
 
