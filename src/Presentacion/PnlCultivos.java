@@ -4,6 +4,7 @@ import Datos.ArchivosE;
 import Datos.EstructuraCultivo;
 import Datos.ObjCultivo;
 import Logica.MetodosCultivo;
+import java.awt.event.KeyEvent;
 import javax.swing.JOptionPane;
 
 /**
@@ -140,6 +141,11 @@ public class PnlCultivos extends javax.swing.JPanel {
         pnlTarjeta.add(lblId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 110, -1));
 
         txtId.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        txtId.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtIdKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 150, 28));
 
         btnBuscar.setBackground(new java.awt.Color(247, 242, 228));
@@ -160,6 +166,11 @@ public class PnlCultivos extends javax.swing.JPanel {
         pnlTarjeta.add(lblNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, -1, -1));
 
         txtNombre.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtNombreKeyPressed(evt);
+            }
+        });
         pnlTarjeta.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 30, 160, 28));
 
         lblNombreCientifico.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -179,6 +190,8 @@ public class PnlCultivos extends javax.swing.JPanel {
         cmbEstado.setFont(new java.awt.Font("Tahoma", 0, 13)); // NOI18N
         cmbEstado.setForeground(new java.awt.Color(70, 52, 35));
         cmbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Inactivo", "Activo" }));
+        cmbEstado.setSelectedIndex(1);
+        cmbEstado.setToolTipText("");
         cmbEstado.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
         pnlTarjeta.add(cmbEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 160, 30));
 
@@ -211,6 +224,12 @@ public class PnlCultivos extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_tblDatosMouseClicked
 
+    private void limpiarCampos(){
+        txtId.setText("");
+        txtNombre.setText("");
+        txtNombreCientifico.setText("");
+        cmbEstado.setSelectedIndex(0);
+    }
     private void btnBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarActionPerformed
 
         //--Borrar el cultivo por Id
@@ -223,6 +242,7 @@ public class PnlCultivos extends javax.swing.JPanel {
                 tblDatos.setModel(almacen.mostrarCultivo());
             }
         }
+        limpiarCampos();
     }//GEN-LAST:event_btnBorrarActionPerformed
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
@@ -260,6 +280,7 @@ public class PnlCultivos extends javax.swing.JPanel {
 
             tblDatos.setModel(almacen.mostrarCultivo());
         }
+        limpiarCampos();
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
@@ -282,6 +303,20 @@ public class PnlCultivos extends javax.swing.JPanel {
         //--Vuelve a cargar la tabla
         tblDatos.setModel(almacen.mostrarCultivo());
     }//GEN-LAST:event_btnListarActionPerformed
+
+    private void txtIdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtIdKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtNombre.requestFocus();
+        }
+    }//GEN-LAST:event_txtIdKeyPressed
+
+    private void txtNombreKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNombreKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtNombreCientifico.requestFocus();
+        }
+    }//GEN-LAST:event_txtNombreKeyPressed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBorrar;

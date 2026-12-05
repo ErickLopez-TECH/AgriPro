@@ -235,7 +235,7 @@ public class FrmLogin extends javax.swing.JFrame {
             ObjUsuario miUsuario = misMetodos.validarLogin(usuario, clave);
             
             if (miUsuario.getEstado() == 0) { //-- 1 Activo
-                FrmHome prc = new FrmHome();
+                FrmHome prc = new FrmHome(miUsuario);
                 prc.setLocationRelativeTo(null);
                 prc.setVisible(true);
 

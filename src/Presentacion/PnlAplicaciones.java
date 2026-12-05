@@ -11,6 +11,7 @@ import Datos.ObjAplicacion;
 import Datos.ObjDetalleAplicacion;
 import Logica.MetodosAgroquimico;
 import Logica.MetodosAplicaciones;
+import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
@@ -242,12 +243,22 @@ public class PnlAplicaciones extends javax.swing.JPanel {
         lblNombreApp.setText("Nombre de la aplicacion:");
 
         txtNombreApp.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        txtNombreApp.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtNombreAppKeyPressed(evt);
+            }
+        });
 
         lblJustificacion.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblJustificacion.setForeground(new java.awt.Color(70, 52, 35));
         lblJustificacion.setText("Justificacion:");
 
         txtJustificacion.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        txtJustificacion.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtJustificacionKeyPressed(evt);
+            }
+        });
 
         lblEstado.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblEstado.setForeground(new java.awt.Color(70, 52, 35));
@@ -267,6 +278,11 @@ public class PnlAplicaciones extends javax.swing.JPanel {
         txtIdProd.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
                 txtIdProdFocusLost(evt);
+            }
+        });
+        txtIdProd.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtIdProdKeyPressed(evt);
             }
         });
 
@@ -731,6 +747,18 @@ public class PnlAplicaciones extends javax.swing.JPanel {
 
     private void btnBorrar2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrar2ActionPerformed
         // TODO add your handling code here:
+        int fila = tblAplicaciones.getSelectedRow();
+        if (fila !=-1) {
+            
+            ArrayList<ObjAplicacion> lista = almacen.listarAplicacion();
+            ObjAplicacion miAplicacion = lista.get(fila);
+            
+            almacen.quitarAplicacion(fila);
+            arch.escribeAplicacion();
+            refrescarAplicaciones();
+        }else{
+            aviso("Seleccione una fila para poder modificar");
+        }
     }//GEN-LAST:event_btnBorrar2ActionPerformed
 
     private void txtIdProdFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtIdProdFocusLost
@@ -751,6 +779,27 @@ public class PnlAplicaciones extends javax.swing.JPanel {
         }
         
     }//GEN-LAST:event_txtIdProdFocusLost
+
+    private void txtNombreAppKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNombreAppKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtJustificacion.requestFocus();
+        }
+    }//GEN-LAST:event_txtNombreAppKeyPressed
+
+    private void txtJustificacionKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtJustificacionKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtIdProd.requestFocus();
+        }
+    }//GEN-LAST:event_txtJustificacionKeyPressed
+
+    private void txtIdProdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtIdProdKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtEspacioInvisible.requestFocus();
+        }
+    }//GEN-LAST:event_txtIdProdKeyPressed
 
     private int validarId(){
         

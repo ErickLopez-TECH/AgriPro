@@ -1,45 +1,63 @@
 [
   {
     "id": 1,
-    "Nombre": "Aplicacion para tomates",
-    "Justificacion": "Agregar a los tomates",
+    "Nombre": "Control de malezas pre-siembra",
+    "Justificacion": "Limpieza del terreno y eliminación de malezas antes de establecer el cultivo",
     "Estado": 0,
     "Detalle": [
       {
-        "producto": "Gramoxon 1L=1",
-        "TipoAgroquimico": "null",
-        "dosisHectarea": 0.0
+        "producto": "Roundup Active=1",
+        "TipoAgroquimico": "Herbicidas",
+        "dosisHectarea": 2000.0
+      },
+      {
+        "producto": "Gramoxone Super=2",
+        "TipoAgroquimico": "Herbicidas",
+        "dosisHectarea": 1500.0
       }
     ]
   },
   {
     "id": 2,
-    "Nombre": "Apli 2",
-    "Justificacion": "2",
+    "Nombre": "Protección fúngica preventiva",
+    "Justificacion": "Prevención de hongos foliares en etapas iniciales de desarrollo",
     "Estado": 0,
     "Detalle": [
       {
-        "producto": "Gramoxone=1",
-        "TipoAgroquimico": "Herbicidas",
-        "dosisHectarea": 2.5
-      },
-      {
-        "producto": "adsa=3",
-        "TipoAgroquimico": "Herbicidas",
-        "dosisHectarea": 21.0
+        "producto": "Dithane M-45=3",
+        "TipoAgroquimico": "Fungicidas",
+        "dosisHectarea": 1.0
       }
     ]
   },
   {
     "id": 3,
-    "Nombre": "Apli 3",
-    "Justificacion": "x",
-    "Estado": 1,
+    "Nombre": "Manejo fitosanitario integral",
+    "Justificacion": "Protección combinada contra hongos e insectos en etapa vegetativa",
+    "Estado": 0,
     "Detalle": [
       {
-        "producto": "Gramoxone=1",
-        "TipoAgroquimico": "Herbicidas",
-        "dosisHectarea": 2.5
+        "producto": "Dithane M-45=3",
+        "TipoAgroquimico": "Fungicidas",
+        "dosisHectarea": 1.0
+      },
+      {
+        "producto": "Karate Zeon=4",
+        "TipoAgroquimico": "Insecticidas",
+        "dosisHectarea": 300.0
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "Nombre": "Control de plagas",
+    "Justificacion": "Reducción de insectos plaga que afectan el follaje y floración",
+    "Estado": 0,
+    "Detalle": [
+      {
+        "producto": "Karate Zeon=4",
+        "TipoAgroquimico": "Insecticidas",
+        "dosisHectarea": 300.0
       }
     ]
    }

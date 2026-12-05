@@ -7,32 +7,20 @@
   },
   {
     "id": 2,
-    "NombreComercial": "dede",
-    "NombreCientifico": "asdad",
+    "NombreComercial": "Chile dulce",
+    "NombreCientifico": "Capsicum annuum",
     "Estado": 1
   },
   {
     "id": 3,
-    "NombreComercial": "piña",
-    "NombreCientifico": "asdasd",
-    "Estado": 0
+    "NombreComercial": "Yuca",
+    "NombreCientifico": "Manihot esculenta",
+    "Estado": 1
   },
   {
     "id": 4,
-    "NombreComercial": "Naranja Prueba",
-    "NombreCientifico": "Citrus sinensis",
+    "NombreComercial": "Piña",
+    "NombreCientifico": "Ananas comosus",
     "Estado": 1
-  },
-  {
-    "id": 5,
-    "NombreComercial": "Limón Prueba",
-    "NombreCientifico": "Citrus limon",
-    "Estado": 1
-  },
-  {
-    "id": 6,
-    "NombreComercial": "Cultivo Inactivo",
-    "NombreCientifico": "Prueba inactivo",
-    "Estado": 0
    }
 ]
