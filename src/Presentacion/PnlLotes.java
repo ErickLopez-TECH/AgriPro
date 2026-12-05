@@ -157,12 +157,12 @@ public class PnlLotes extends javax.swing.JPanel {
         lblId.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblId.setForeground(new java.awt.Color(70, 52, 35));
         lblId.setText("Identificador");
-        pnlTarjeta.add(lblId, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 15, 150, -1));
+        pnlTarjeta.add(lblId, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 150, -1));
 
         txtId.setBackground(new java.awt.Color(255, 255, 255));
         txtId.setForeground(new java.awt.Color(70, 52, 35));
         txtId.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
-        pnlTarjeta.add(txtId, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 37, 120, 28));
+        pnlTarjeta.add(txtId, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 120, 28));
 
         btnBuscar.setBackground(new java.awt.Color(247, 242, 228));
         btnBuscar.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -174,7 +174,7 @@ public class PnlLotes extends javax.swing.JPanel {
                 btnBuscarActionPerformed(evt);
             }
         });
-        pnlTarjeta.add(btnBuscar, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 37, 36, 28));
+        pnlTarjeta.add(btnBuscar, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 40, 36, 28));
 
         lblNombre.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblNombre.setForeground(new java.awt.Color(70, 52, 35));
@@ -214,7 +214,7 @@ public class PnlLotes extends javax.swing.JPanel {
         txtArea.setBackground(new java.awt.Color(255, 255, 255));
         txtArea.setForeground(new java.awt.Color(70, 52, 35));
         txtArea.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
-        pnlTarjeta.add(txtArea, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 110, 28));
+        pnlTarjeta.add(txtArea, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, 120, 28));
 
         lblEstado.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblEstado.setForeground(new java.awt.Color(70, 52, 35));
@@ -244,35 +244,38 @@ public class PnlLotes extends javax.swing.JPanel {
         lblFecha.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblFecha.setForeground(new java.awt.Color(70, 52, 35));
         lblFecha.setText("Fecha de siembra");
-        pnlTarjeta.add(lblFecha, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 80, -1, -1));
+        pnlTarjeta.add(lblFecha, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 140, -1, -1));
 
         lblArea.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblArea.setForeground(new java.awt.Color(70, 52, 35));
-        lblArea.setText("Área");
-        pnlTarjeta.add(lblArea, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, -1, -1));
+        lblArea.setText("Tamaño del lote");
+        pnlTarjeta.add(lblArea, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 140, 130, -1));
 
         lblMedida.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblMedida.setForeground(new java.awt.Color(70, 52, 35));
         lblMedida.setText("Tipo de medida");
-        pnlTarjeta.add(lblMedida, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 130, -1, -1));
+        pnlTarjeta.add(lblMedida, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 140, -1, -1));
 
         cmbMedida.setBackground(new java.awt.Color(255, 255, 255));
         cmbMedida.setForeground(new java.awt.Color(70, 52, 35));
         cmbMedida.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Hectáreas", "Metros cuadrados", "Manzanas" }));
         cmbMedida.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
-        pnlTarjeta.add(cmbMedida, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 150, 130, 30));
-        pnlTarjeta.add(dtpFechSiembra, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 150, -1, -1));
+        pnlTarjeta.add(cmbMedida, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 160, 130, 30));
+
+        dtpFechSiembra.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 195, 170)));
+        dtpFechSiembra.setFont(new java.awt.Font("Tahoma", 0, 13)); // NOI18N
+        pnlTarjeta.add(dtpFechSiembra, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 160, 150, 30));
 
         add(pnlTarjeta, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 70, 600, 290));
     }// </editor-fold>//GEN-END:initComponents
 
-    
+
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
 
 //--Validar que no haya campos vacíos
         if (txtNombre.getText().equals("") || txtIdCultivo.getText().equals("")
-                || txtArea.getText().equals("")) {
-            JOptionPane.showMessageDialog(null, "Debe digitar el nombre, el cultivo y el área",
+                || txtArea.getText().equals("") || dtpFechSiembra.getDate() == null) {
+            JOptionPane.showMessageDialog(null, "Debe digitar el nombre, el cultivo, el tamaño del lote y la fecha de siembra",
                     "Aviso Importante", JOptionPane.WARNING_MESSAGE);
         } else {
             //--El cultivo debe existir y estar Activo
@@ -301,16 +304,14 @@ public class PnlLotes extends javax.swing.JPanel {
                     int tipoMedida = cmbMedida.getSelectedIndex(); //--0 ha / 1 m2 / 2 mz
                     double area = Double.parseDouble(txtArea.getText());
                     double hectareaje = misMetodos.convertirHectareas(area, tipoMedida);
-                    
+
                     /*String fechaSiembra = cmbDia.getSelectedItem() + "/"
                             + cmbMes.getSelectedItem() + "/" + cmbAnio.getSelectedItem();*/
-                    
-                    Date DatefechaSiembra= dtpFechSiembra.getDate();
+                    Date DatefechaSiembra = dtpFechSiembra.getDate();
                     SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-                    
+
                     String fechaSiembra = formato.format(DatefechaSiembra);
-                    
-                    
+
                     int estado = cmbEstado.getSelectedIndex(); //--0 Inactivo / 1 Activo
 
                     ObjLote miLote = new ObjLote(id, nombre, idCultivo, tipoMedida,
@@ -350,7 +351,7 @@ public class PnlLotes extends javax.swing.JPanel {
     }//GEN-LAST:event_btnBorrarActionPerformed
 
     private void tblDatosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblDatosMouseClicked
-        
+
         //--Al hacer clic en una fila se cargan sus datos
         int fila = tblDatos.getSelectedRow();
         if (fila != -1) {
@@ -362,8 +363,7 @@ public class PnlLotes extends javax.swing.JPanel {
             cmbMedida.setSelectedIndex(miLote.getTipoMedida());
             cmbEstado.setSelectedIndex(miLote.getEstado());
 
-            
-           String fechaTexto = miLote.getFechaSiembra(); 
+            String fechaTexto = miLote.getFechaSiembra();
 
             if (fechaTexto != null && !fechaTexto.trim().isEmpty()) {
                 try {
@@ -371,8 +371,8 @@ public class PnlLotes extends javax.swing.JPanel {
                 } catch (ParseException e) {
                     dtpFechSiembra.setDate(null);
                 }
-            } 
-            
+            }
+
         }
     }//GEN-LAST:event_tblDatosMouseClicked
 
@@ -392,15 +392,15 @@ public class PnlLotes extends javax.swing.JPanel {
                 cmbEstado.setSelectedIndex(miLote.getEstado());
 
                 //--Separar la fecha dd/MM/yyyy en sus combos
-                String fechaTexto = miLote.getFechaSiembra(); 
+                String fechaTexto = miLote.getFechaSiembra();
 
                 if (fechaTexto != null && !fechaTexto.trim().isEmpty()) {
                     try {
-                        dtpFechSiembra.setDate(new SimpleDateFormat("yyyy/MM/dd").parse(fechaTexto.trim()));
+                        dtpFechSiembra.setDate(new SimpleDateFormat("dd/MM/yyyy").parse(fechaTexto.trim()));
                     } catch (ParseException e) {
                         dtpFechSiembra.setDate(null);
                     }
-                } 
+                }
             }
         }
     }//GEN-LAST:event_btnBuscarActionPerformed
