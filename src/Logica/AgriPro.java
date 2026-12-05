@@ -8,6 +8,7 @@ import Datos.ArchivosE;
 import Datos.EstructuraUser;
 import Datos.ObjUsuario;
 import Presentacion.FrmHome;
+import Presentacion.FrmLogin;
 import java.util.ArrayList;
 
 /**
@@ -49,8 +50,8 @@ public class AgriPro {
         crearArchivos();
         llenarListas();
         
-        ObjUsuario miUser = almacen.listarUser().get(0);
-        FrmHome miVentana = new FrmHome(miUser);
+        
+        FrmLogin miVentana = new FrmLogin();
         miVentana.setLocale(null);
         miVentana.setVisible(true);
     }
