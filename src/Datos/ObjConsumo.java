@@ -13,14 +13,16 @@ public class ObjConsumo {
     private String cultivo;
     private String agroquimico;
     private double cantidad;
+    private String presentacion;
 
     public ObjConsumo() {
     }
 
-    public ObjConsumo(String cultivo, String agroquimico, double cantidad) {
+    public ObjConsumo(String cultivo, String agroquimico, double cantidad, String presentacion) {
         this.cultivo = cultivo;
         this.agroquimico = agroquimico;
         this.cantidad = cantidad;
+        this.presentacion = presentacion;
     }
 
     public String getCultivo() {
@@ -46,6 +48,13 @@ public class ObjConsumo {
     public void setCantidad(double cantidad) {
         this.cantidad = cantidad;
     }
-    
+
+    public String getPresentacion() {
+        return presentacion;
+    }
+
+    public void setPresentacion(String presentacion) {
+        this.presentacion = presentacion;
+    }
 
 }

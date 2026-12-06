@@ -4,6 +4,7 @@
  */
 package Logica;
 
+import Datos.EstructuraAgroquimico;
 import Datos.EstructuraAplicacion;
 import Datos.EstructuraCalendario;
 import Datos.EstructuraConsumo;
@@ -28,6 +29,8 @@ public class MetodosConsumo {
     private MetodosLote metodosLote = new MetodosLote();
     private MetodosCultivo metodosCultivo = new MetodosCultivo();
     private MetodosAplicaciones metodosAplicacion = new MetodosAplicaciones();
+    private EstructuraAgroquimico almacenAgro = new EstructuraAgroquimico();
+    private MetodosAgroquimico metodosAgro = new MetodosAgroquimico();
 
     //--Convierte una fecha dd/MM/yyyy en un número para poder compararla
     public int convertirFecha(String fecha) {
@@ -60,15 +63,25 @@ public class MetodosConsumo {
     }
 
     //--Suma los agroquímicos de una aplicación al reporte
+    //--Cantidad = dosis por hectárea x hectareaje del lote
     public void sumarAplicacion(ObjAplicacion miAplicacion, String cultivo, double hectareaje) {
         for (int i = 0; i < miAplicacion.getDetalle().size(); i++) {
             String[] segmento = miAplicacion.getDetalle().get(i).getProducto().split("=");
             String agroquimico = segmento[0];
+            int idAgroquimico = Integer.parseInt(segmento[1]);
+
+            //--Presentación del agroquímico (ml, gramos, litros) como lo digite el usuario
+            String presentacion = "";
+            int indiceAgro = metodosAgro.buscarAgroquimico(idAgroquimico);
+            if (indiceAgro != -1) {
+                presentacion = almacenAgro.listarAgroquimico().get(indiceAgro).getPresentacion();
+            }
+
             double cantidad = miAplicacion.getDetalle().get(i).getDosisHectarea() * hectareaje;
 
             int indice = buscarConsumo(cultivo, agroquimico);
             if (indice == -1) {
-                ObjConsumo miConsumo = new ObjConsumo(cultivo, agroquimico, cantidad);
+                ObjConsumo miConsumo = new ObjConsumo(cultivo, agroquimico, cantidad, presentacion);
                 almacen.agregarConsumo(miConsumo);
             } else {
                 ObjConsumo miConsumo = almacen.listarConsumo().get(indice);

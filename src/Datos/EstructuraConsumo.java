@@ -49,7 +49,8 @@ public class EstructuraConsumo {
             String[] fila = {
                 listaConsumo.get(i).getCultivo(),
                 listaConsumo.get(i).getAgroquimico(),
-                String.valueOf(listaConsumo.get(i).getCantidad())
+                String.valueOf(listaConsumo.get(i).getCantidad()) 
+                    + " " + listaConsumo.get(i).getPresentacion()
             };
             modelo.addRow(fila);
         }
